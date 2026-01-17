@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 5 EVS Quiz - Digital Learning</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(rgba(232, 245, 233, 0.85), rgba(200, 230, 201, 0.9)), 
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        #timer-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #e65100;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            border: 2px solid white;
+        }
+
+        .btn-3d {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            background-color: #2e7d32;
+            border-radius: 8px;
+            box-shadow: 0 4px #1b5e20;
+            transition: all 0.1s;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .btn-3d:active {
+            box-shadow: 0 2px #1b5e20;
+            transform: translateY(2px);
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 { color: #1b5e20; text-align: center; border-bottom: 2px solid #2e7d32; padding-bottom: 10px; }
+        
+        .lang-en { font-size: 0.9rem; color: #555; display: block; margin-bottom: 5px; font-style: italic; }
+
+        .question { margin-bottom: 25px; padding: 15px; border-left: 5px solid #2e7d32; background: #f1f8e9; border-radius: 0 10px 10px 0; }
+        .question p { font-weight: 600; margin-bottom: 10px; font-size: 1.1rem; }
+
+        .options label { display: block; padding: 10px; cursor: pointer; border-radius: 5px; transition: 0.2s; }
+        .options label:hover { background: #c8e6c9; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px #1b5e20;
+        }
+
+        #result {
+            margin-top: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            display: none;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="timer-box">⏱️ <span id="timer">03:00</span></div>
+
+<div class="quiz-container">
+    <a href="quiz.html" class="btn-3d">🏠 Back to Home</a>
+    <h1>ધોરણ ૫ - પર્યાવરણ (EVS)</h1>
+    
+    <form id="quizForm">
+        <div class="question">
+            <span class="lang-en">1. Which insect can smell sweets from a long distance?</span>
+            <p>૧. કયું જીવજંતુ મીઠાઈની ગંધ દૂરથી પારખી શકે છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> Ant (કીડી)</label>
+                <label><input type="radio" name="q1" value="b"> Mosquito (મચ્છર)</label>
+                <label><input type="radio" name="q1" value="c"> Housefly (માખી)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">2. What does a snake charmer use to make a snake dance?</span>
+            <p>૨. સાપને નચાવવા માટે મદારી શું વગાડે છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> Flute (વાંસળી)</label>
+                <label><input type="radio" name="q2" value="b"> Been (બીન)</label>
+                <label><input type="radio" name="q2" value="c"> Drum (ઢોલક)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">3. Where does the digestion of food start?</span>
+            <p>૩. પાચનક્રિયાની શરૂઆત કયા અંગથી થાય છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> Stomach (જઠર)</label>
+                <label><input type="radio" name="q3" value="b"> Mouth (મોઢું)</label>
+                <label><input type="radio" name="q3" value="c"> Intestine (આંતરડું)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">4. Which of these can be preserved by drying in the sun?</span>
+            <p>૪. નીચેનામાંથી કોને તડકામાં સૂકવીને સાચવી શકાય છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> Milk (દૂધ)</label>
+                <label><input type="radio" name="q4" value="b"> Fruits (ફળો)</label>
+                <label><input type="radio" name="q4" value="c"> Potato Chips (કાતરી/વેફર)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">5. Which disease is spread by mosquitoes?</span>
+            <p>૫. મચ્છર દ્વારા કયો રોગ ફેલાય છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> Malaria (મેલેરિયા)</label>
+                <label><input type="radio" name="q5" value="b"> Cholera (કોલેરા)</label>
+                <label><input type="radio" name="q5" value="c"> Typhoid (ટાઈફોઈડ)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">6. In which district of Gujarat is the desert located?</span>
+            <p>૬. ગુજરાતના કયા જિલ્લામાં રણ આવેલું છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> Surat (સુરત)</label>
+                <label><input type="radio" name="q6" value="b"> Kutch (કચ્છ)</label>
+                <label><input type="radio" name="q6" value="c"> Rajkot (રાજકોટ)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">7. What is our National Animal?</span>
+            <p>૭. આપણું રાષ્ટ્રીય પ્રાણી કયું છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> Lion (સિંહ)</label>
+                <label><input type="radio" name="q7" value="b"> Elephant (હાથી)</label>
+                <label><input type="radio" name="q7" value="c"> Tiger (વાઘ)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">8. A substance that dissolves in water is called:</span>
+            <p>૮. પાણીમાં ઓગળી જાય તેવા પદાર્થને શું કહેવાય?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> Soluble (દ્રાવ્ય)</label>
+                <label><input type="radio" name="q8" value="b"> Insoluble (અદ્રાવ્ય)</label>
+                <label><input type="radio" name="q8" value="c"> Floating (તરતો)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">9. Which organ helps us to breathe?</span>
+            <p>૯. કયું અંગ આપણને શ્વાસ લેવામાં મદદ કરે છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> Heart (હૃદય)</label>
+                <label><input type="radio" name="q9" value="b"> Lungs (ફેફસાં)</label>
+                <label><input type="radio" name="q9" value="c"> Liver (યકૃત)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">10. Seeds need water, air and ____ to grow.</span>
+            <p>૧૦. બીજને ઉગવા માટે પાણી, હવા અને ____ ની જરૂર હોય છે.</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> Warmth/Sunlight (ગરમી/પ્રકાશ)</label>
+                <label><input type="radio" name="q10" value="b"> Darkness (અંધારું)</label>
+                <label><input type="radio" name="q10" value="c"> Ice (બરફ)</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" id="submitBtn" onclick="calculateScore()">Submit Quiz</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    let timeLeft = 180; 
+    let timerInterval;
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = 
+                (mins < 10 ? '0' : '') + mins + ":" + (secs < 10 ? '0' : '') + secs;
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("સમય પૂરો! Quiz is auto-submitting.");
+                calculateScore();
+            }
+            timeLeft--;
+        }, 1000);
+    }
+
+    function calculateScore() {
+        clearInterval(timerInterval);
+        const answers = {
+            q1: "a", q2: "b", q3: "b", q4: "c", q5: "a",
+            q6: "b", q7: "c", q8: "a", q9: "b", q10: "a"
+        };
+        
+        let score = 0;
+        let form = document.getElementById('quizForm');
+        let formData = new FormData(form);
+
+        for (let key in answers) {
+            if (formData.get(key) === answers[key]) {
+                score++;
+            }
+        }
+
+        let resultDiv = document.getElementById('result');
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "Final Score: " + score + " / 10";
+        resultDiv.style.background = score >= 5 ? "#c8e6c9" : "#ffcdd2";
+        resultDiv.style.color = score >= 5 ? "#1b5e20" : "#b71c1c";
+
+        form.querySelectorAll('input').forEach(i => i.disabled = true);
+        document.getElementById('submitBtn').disabled = true;
+        document.getElementById('submitBtn').style.opacity = "0.5";
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    window.onload = startTimer;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 5 Maths Quiz - Digital Learning</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(rgba(224, 242, 241, 0.9), rgba(178, 223, 219, 0.9)), 
+                        url('https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        #timer-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #00695c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            border: 2px solid white;
+        }
+
+        .btn-3d {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            background-color: #00796b;
+            border-radius: 8px;
+            box-shadow: 0 4px #004d40;
+            transition: all 0.1s;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .btn-3d:active {
+            box-shadow: 0 2px #004d40;
+            transform: translateY(2px);
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 { color: #004d40; text-align: center; border-bottom: 2px solid #00796b; padding-bottom: 10px; }
+        
+        .lang-en { font-size: 0.9rem; color: #555; display: block; margin-bottom: 5px; font-style: italic; }
+
+        .question { margin-bottom: 25px; padding: 15px; border-left: 5px solid #00796b; background: #e0f2f1; border-radius: 0 10px 10px 0; }
+        .question p { font-weight: 600; margin-bottom: 10px; font-size: 1.1rem; }
+
+        .options label { display: block; padding: 10px; cursor: pointer; border-radius: 5px; transition: 0.2s; }
+        .options label:hover { background: #b2dfdb; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: #00796b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px #004d40;
+        }
+
+        #result {
+            margin-top: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            display: none;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="timer-box">⏱️ <span id="timer">03:00</span></div>
+
+<div class="quiz-container">
+    <a href="quiz.html" class="btn-3d">🏠 Back to Home</a>
+    <h1>ધોરણ ૫ - ગણિત (Mathematics)</h1>
+    
+    <form id="quizForm">
+        <div class="question">
+            <span class="lang-en">1. How many zeros are there in one lakh?</span>
+            <p>૧. એક લાખમાં કેટલા શૂન્ય હોય છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> 4 (ચાર)</label>
+                <label><input type="radio" name="q1" value="b"> 5 (પાંચ)</label>
+                <label><input type="radio" name="q1" value="c"> 6 (છ)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">2. What is the measure of a Right Angle?</span>
+            <p>૨. કાટકોણનું માપ કેટલા અંશ હોય છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> 45°</label>
+                <label><input type="radio" name="q2" value="b"> 180°</label>
+                <label><input type="radio" name="q2" value="c"> 90°</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">3. Perimeter of a Square = 4 × ______?</span>
+            <p>૩. ચોરસની પરિમિતિ = ૪ × ______?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> Length (લંબાઈ)</label>
+                <label><input type="radio" name="q3" value="b"> Area (ક્ષેત્રફળ)</label>
+                <label><input type="radio" name="q3" value="c"> Width (પહોળાઈ)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">4. If 1 kg of fish costs ₹80, what is the cost of 5 kg?</span>
+            <p>૪. જો ૧ કિગ્રા માછલીની કિંમત ₹૮૦ હોય, તો ૫ કિગ્રાની કિંમત કેટલી થાય?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> ₹400</label>
+                <label><input type="radio" name="q4" value="b"> ₹350</label>
+                <label><input type="radio" name="q4" value="c"> ₹450</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">5. Which angle is less than 90°?</span>
+            <p>૫. કયો ખૂણો ૯૦° થી ઓછો હોય છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> Obtuse angle (ગુરુકોણ)</label>
+                <label><input type="radio" name="q5" value="b"> Right angle (કાટકોણ)</label>
+                <label><input type="radio" name="q5" value="c"> Acute angle (લઘુકોણ)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">6. 1 Kilometer = ______ Meters?</span>
+            <p>૬. ૧ કિલોમીટર = ______ મીટર?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> 100</label>
+                <label><input type="radio" name="q6" value="b"> 1000</label>
+                <label><input type="radio" name="q6" value="c"> 10</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">7. Area of Rectangle = Length × ______?</span>
+            <p>૭. લંબચોરસનું ક્ષેત્રફળ = લંબાઈ × ______?</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> Breadth (પહોળાઈ)</label>
+                <label><input type="radio" name="q7" value="b"> Height (ઊંચાઈ)</label>
+                <label><input type="radio" name="q7" value="c"> Radius (ત્રિજ્યા)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">8. What is 1/4 of 100?</span>
+            <p>૮. ૧૦૦ નો ૧/૪ (ચોથો) ભાગ કેટલો થાય?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> 50</label>
+                <label><input type="radio" name="q8" value="b"> 25</label>
+                <label><input type="radio" name="q8" value="c"> 20</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">9. How many degrees are there in a circle?</span>
+            <p>૯. વર્તુળના કુલ કેટલા અંશ હોય છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> 180°</label>
+                <label><input type="radio" name="q9" value="b"> 270°</label>
+                <label><input type="radio" name="q9" value="c"> 360°</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="lang-en">10. Seven Lakh Fifty Thousand in numbers:</span>
+            <p>૧૦. સાત લાખ પચાસ હજાર અંકોમાં:</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> 7,50,000</label>
+                <label><input type="radio" name="q10" value="b"> 7,05,000</label>
+                <label><input type="radio" name="q10" value="c"> 75,000</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" id="submitBtn" onclick="calculateScore()">Submit Quiz</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    let timeLeft = 180; 
+    let timerInterval;
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = 
+                (mins < 10 ? '0' : '') + mins + ":" + (secs < 10 ? '0' : '') + secs;
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("Time up! Quiz is auto-submitting.");
+                calculateScore();
+            }
+            timeLeft--;
+        }, 1000);
+    }
+
+    function calculateScore() {
+        clearInterval(timerInterval);
+        const answers = {
+            q1: "b", q2: "c", q3: "a", q4: "a", q5: "c",
+            q6: "b", q7: "a", q8: "b", q9: "c", q10: "a"
+        };
+        
+        let score = 0;
+        let form = document.getElementById('quizForm');
+        let formData = new FormData(form);
+
+        for (let key in answers) {
+            if (formData.get(key) === answers[key]) {
+                score++;
+            }
+        }
+
+        let resultDiv = document.getElementById('result');
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "Final Score: " + score + " / 10";
+        resultDiv.style.background = score >= 5 ? "#b2dfdb" : "#ffcdd2";
+        resultDiv.style.color = score >= 5 ? "#004d40" : "#b71c1c";
+
+        form.querySelectorAll('input').forEach(i => i.disabled = true);
+        document.getElementById('submitBtn').disabled = true;
+        document.getElementById('submitBtn').style.opacity = "0.5";
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    window.onload = startTimer;
+</script>
+
+</body>
+</html>

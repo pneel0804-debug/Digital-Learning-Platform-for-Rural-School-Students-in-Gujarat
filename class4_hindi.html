@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 3 Hindi - 3D Digital Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind:wght@400;600;700&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.85);
+            --sarvanam-color: #ff5722;
+            --visheshan-color: #2196f3;
+            --shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', 'Hind', sans-serif;
+            background: linear-gradient(135deg, #fff9c4 0%, #ffecb3 100%);
+            margin: 0;
+            padding: 30px 15px;
+            color: #333;
+            perspective: 1500px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            border: 2px solid white;
+            transform: translateZ(30px);
+        }
+
+        h1 { color: #d32f2f; margin: 0; font-size: 2.2rem; }
+
+        /* 3D Modern Card */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 35px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card:hover {
+            transform: rotateX(2deg) rotateY(-2deg) translateZ(15px);
+        }
+
+        .content { flex: 1.2; min-width: 300px; transform: translateZ(40px); }
+
+        /* 3D Visual Box */
+        .visual-box {
+            flex: 1;
+            min-width: 280px;
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+            transform: translateZ(60px);
+            border: 1px solid #eee;
+        }
+
+        .emoji-3d {
+            font-size: 5rem;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.1); }
+        }
+
+        h2 { font-size: 1.8rem; margin-top: 0; }
+        .tag {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .point {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 15px;
+            border-left: 6px solid #ffc107;
+            transform: translateZ(20px);
+        }
+
+        .example-pill {
+            background: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px dashed #bbb;
+            display: inline-block;
+            margin: 5px;
+            font-weight: 600;
+        }
+
+        /* Paragraph Section */
+        .writing-card {
+            background: #e1f5fe;
+            border-left: 10px solid #0288d1;
+        }
+
+        footer { text-align: center; padding: 20px; color: #795548; font-weight: 600; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📚 हिंदी व्याकरण (Hindi Grammar)</h1>
+        <p>Class 3 Digital Learning | डिजिटल लर्निंग गुजरात</p>
+    </header>
+
+    <section class="card">
+        <div class="content">
+            <div class="tag" style="background: var(--sarvanam-color);">भाग 1 (Part 1)</div>
+            <h2 style="color: var(--sarvanam-color);">सर्वनाम (Pronoun)</h2>
+            <p>संज्ञा (Noun) के स्थान पर प्रयोग होने वाले शब्दों को <b>सर्वनाम</b> कहते हैं।</p>
+            <div class="point">
+                <b>उदाहरण (Examples):</b><br>
+                <span class="example-pill">मैं</span> 
+                <span class="example-pill">तुम</span> 
+                <span class="example-pill">वह</span> 
+                <span class="example-pill">हम</span> 
+                <span class="example-pill">आप</span>
+            </div>
+            <p><i>वाक्य: <b>राम</b> खेल रहा है ➔ <b>वह</b> खेल रहा है।</i></p>
+        </div>
+        <div class="visual-box">
+            <div class="emoji-3d">🙋‍♂️</div>
+            <p><b>नाम की जगह काम आने वाले शब्द</b></p>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="content">
+            <div class="tag" style="background: var(--visheshan-color);">भाग 2 (Part 2)</div>
+            <h2 style="color: var(--visheshan-color);">विशेषण (Adjective)</h2>
+            <p>जो शब्द संज्ञा या सर्वनाम की <b>विशेषता</b> बताते हैं, उन्हें विशेषण कहते हैं।</p>
+            <div class="point">
+                <b>विशेषता के प्रकार:</b><br>
+                गुण: <span class="example-pill">सुंदर</span> 
+                रंग: <span class="example-pill">लाल</span> 
+                संख्या: <span class="example-pill">तीन</span> 
+                आकार: <span class="example-pill">बड़ा</span>
+            </div>
+        </div>
+        <div class="visual-box">
+            <div class="emoji-3d">🍎</div>
+            <p><b>लाल सेब (Red Apple)</b><br>यहाँ 'लाल' विशेषण है।</p>
+        </div>
+    </section>
+
+    <section class="card writing-card">
+        <div class="content">
+            <div class="tag" style="background: #0288d1;">भाग 3 (Part 3)</div>
+            <h2 style="color: #0288d1;">अनुच्छेद लेखन (Paragraph Writing)</h2>
+            <p>किसी एक विषय पर छोटे-छोटे वाक्यों को जोड़कर लिखना <b>अनुच्छेद लेखन</b> कहलाता है।</p>
+            <div class="point" style="border-left-color: #0288d1;">
+                <b>विषय: मेरा प्रिय फल (My Favourite Fruit)</b><br>
+                1. मुझे आम बहुत पसंद है।<br>
+                2. यह बहुत मीठा और रसीला होता है।<br>
+                3. इसका रंग पीला होता है।<br>
+                4. इसे 'फलों का राजा' भी कहते हैं।
+            </div>
+        </div>
+        <div class="visual-box">
+            <div class="emoji-3d">✍️</div>
+            <p><b>सुंदर और छोटे वाक्य लिखें</b></p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Digital Learning Portal - Class 3 Hindi Grammar Notes
+    </footer>
+</div>
+
+</body>
+</html>

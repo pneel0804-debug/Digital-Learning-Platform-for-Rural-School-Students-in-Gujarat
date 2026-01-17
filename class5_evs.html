@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 5 EVS - 3D Digital Learning</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind+Vadodara:wght@400;600&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.9);
+            --bio-color: #2e7d32;
+            --resource-color: #0277bd;
+            --adventure-color: #ef6c00;
+        }
+
+        body {
+            font-family: 'Poppins', 'Hind Vadodara', sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            perspective: 1200px;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        h1 { color: #1b5e20; margin: 0; }
+
+        /* Modern 3D Card */
+        .card-3d {
+            background: var(--glass);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .card-3d:hover {
+            transform: rotateX(2deg) rotateY(-2deg) translateZ(10px);
+        }
+
+        .content { flex: 1.5; min-width: 320px; transform: translateZ(20px); }
+        
+        .visual-area {
+            flex: 1;
+            min-width: 300px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transform: translateZ(40px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 2px solid #eee;
+        }
+
+        h2 { border-left: 8px solid; padding-left: 15px; margin-top: 0; }
+        .bio-h { border-color: var(--bio-color); color: var(--bio-color); }
+        .res-h { border-color: var(--resource-color); color: var(--resource-color); }
+        .adv-h { border-color: var(--adventure-color); color: var(--adventure-color); }
+
+        .point {
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+            transition: 0.3s;
+        }
+
+        .point:hover { transform: translateX(10px) translateZ(10px); }
+
+        .guj { display: block; font-size: 0.9rem; color: #666; font-weight: 600; }
+
+        .icon-box { font-size: 4rem; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🌍 Class 5: Environmental Studies</h1>
+        <p>Interactive 3D Digital Learning | ધોરણ ૫ આસપાસ</p>
+    </header>
+
+    <section class="card-3d">
+        <div class="content">
+            <h2 class="bio-h">Biology & Senses</h2>
+            <div class="point">
+                <b>Super Senses:</b> Animals can see, hear, and smell far better than us.<br>
+                <span class="guj">સુપર સેન્સિસ: પ્રાણીઓ આપણા કરતાં વધુ સારું જોઈ, સાંભળી અને સુંઘી શકે છે.</span>
+            </div>
+            <div class="point">
+                <b>Digestion:</b> Food travels from mouth to stomach to give energy.<br>
+                <span class="guj">પાચન: ખોરાક મોંથી પેટ સુધી જાય છે અને શક્તિ આપે છે.</span>
+            </div>
+            <div class="point">
+                <b>Mosquitoes:</b> They spread diseases like Malaria. Keep surroundings clean!<br>
+                <span class="guj">મચ્છર: તેઓ મેલેરિયા જેવા રોગો ફેલાવે છે. સફાઈ રાખો!</span>
+            </div>
+        </div>
+        <div class="visual-area">
+            <div class="icon-box">🔬</div>
+            
+            <p><b>3D Anatomy View</b></p>
+            
+        </div>
+    </section>
+
+    <section class="card-3d" style="background: #e1f5fe;">
+        <div class="content">
+            <h2 class="res-h">Resources & Management</h2>
+            <div class="point">
+                <b>Every Drop Counts:</b> Stepwells (Vav) and rain harvesting save water.<br>
+                <span class="guj">ટીપે ટીપે: વાવ અને વરસાદી પાણીનો સંગ્રહ પાણી બચાવે છે.</span>
+            </div>
+            <div class="point">
+                <b>What If It Finishes?:</b> Petrol and Coal are limited. Use them wisely!<br>
+                <span class="guj">જો તે ખૂટી જશે તો?: પેટ્રોલ અને કોલસો મર્યાદિત છે.</span>
+            </div>
+            <div class="point">
+                <b>Whose Forests?:</b> Forests are common wealth. Trees give us life.<br>
+                <span class="guj">જંગલો કોના?: જંગલો આપણી સહિયારી સંપત્તિ છે.</span>
+            </div>
+        </div>
+        <div class="visual-area">
+            <div class="icon-box">💧</div>
+            
+            <p><b>Water Management</b></p>
+            
+
+[Image of renewable energy sources vs non-renewable energy sources]
+
+        </div>
+    </section>
+
+    <section class="card-3d" style="background: #fff3e0;">
+        <div class="content">
+            <h2 class="adv-h">Society & Adventure</h2>
+            <div class="point">
+                <b>Sunita in Space:</b> In space, everything floats because of no gravity.<br>
+                <span class="guj">અવકાશમાં સુનિતા: અવકાશમાં ગુરુત્વાકર્ષણ ન હોવાથી બધું તરે છે.</span>
+            </div>
+            <div class="point">
+                <b>Up You Go!:</b> Mountaineering teaches courage and teamwork.<br>
+                <span class="guj">ચઢીએ ઊંચા ચઢાણ!: પર્વતારોહણ હિંમત અને ટીમવર્ક શીખવે છે.</span>
+            </div>
+            <div class="point">
+                <b>Gender & Labor:</b> No work is small. Everyone should clean their own mess.<br>
+                <span class="guj">કોણ કરશે આ કામ?: કોઈપણ કામ નાનું નથી. સમાનતા જરૂરી છે.</span>
+            </div>
+        </div>
+        <div class="visual-area">
+            <div class="icon-box">🚀</div>
+            
+            <p><b>Space Simulation</b></p>
+            
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 20px; color: #777;">
+        © 2026 Digital Gujarat Learning | Designed for Class 5
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 2 EVS - 3D Digital Learning</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind+Vadodara:wght@400;600&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.85);
+            --border: rgba(255, 255, 255, 0.4);
+            --primary: #1e88e5;
+            --accent: #ff6f00;
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Poppins', 'Hind Vadodara', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 100%);
+            margin: 0;
+            padding: 20px;
+            perspective: 1200px;
+            color: #333;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+            transform: translateZ(30px);
+        }
+
+        h1 { color: #2e7d32; margin: 0; font-size: 2.2rem; }
+        .sub-header { color: #555; font-weight: 600; }
+
+        /* 3D Grid Layout */
+        .evs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .topic-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: 0.5s ease;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .topic-card:hover {
+            transform: rotateY(-10deg) rotateX(5deg) translateZ(20px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .icon-3d {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: block;
+            transform: translateZ(50px);
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+        }
+
+        h2 { color: var(--primary); font-size: 1.4rem; margin: 10px 0; transform: translateZ(30px); }
+        .guj-label { display: block; font-size: 1rem; color: #455a64; font-weight: 600; }
+
+        .content-box {
+            background: rgba(255,255,255,0.5);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+            transform: translateZ(20px);
+            border-left: 5px solid var(--accent);
+        }
+
+        ul { padding-left: 20px; list-style-type: '🌟 '; }
+        li { margin-bottom: 8px; font-size: 0.95rem; }
+
+        footer { text-align: center; padding: 50px; color: #666; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🌍 Class 2: EVS Adventure</h1>
+        <p class="sub-header">Digital Learning Gujarat | પર્યાવરણ આસપાસ</p>
+    </header>
+
+    <div class="evs-grid">
+        <div class="topic-card">
+            <span class="icon-3d">👨‍👩‍👧‍👦</span>
+            <h2>Family & Friends</h2>
+            <span class="guj-label">પરિવાર અને મિત્રો</span>
+            
+            <div class="content-box">
+                <ul>
+                    <li><b>Relationships:</b> Father, Mother, Siblings.</li>
+                    <li><b>Animals/Plants:</b> Our living friends.</li>
+                    <li class="guj-label">આપણે સાથે રમીએ અને કામ કરીએ.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="topic-card">
+            <span class="icon-3d">🍎</span>
+            <h2>Food we Eat</h2>
+            <span class="guj-label">આપણો ખોરાક</span>
+            
+            <div class="content-box">
+                <ul>
+                    <li><b>Energy:</b> Food helps us grow and play.</li>
+                    <li><b>Healthy:</b> Eat fruits and vegetables.</li>
+                    <li class="guj-label">ખોરાક આપણને શક્તિ આપે છે.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="topic-card">
+            <span class="icon-3d">💧</span>
+            <h2>Water for Life</h2>
+            <span class="guj-label">પાણીનું મહત્વ</span>
+            
+
+[Image of the water cycle showing evaporation, condensation, and precipitation]
+
+            <div class="content-box">
+                <ul>
+                    <li><b>Sources:</b> Rain, River, and Wells.</li>
+                    <li><b>Saving:</b> Do not waste water.</li>
+                    <li class="guj-label">પાણી અમૂલ્ય છે, તેને બચાવો.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="topic-card">
+            <span class="icon-3d">🏠</span>
+            <h2>Shelter (Home)</h2>
+            <span class="guj-label">રહેઠાણ (ઘર)</span>
+            
+            <div class="content-box">
+                <ul>
+                    <li><b>Protection:</b> House protects us from heat/rain.</li>
+                    <li><b>Types:</b> Kutcha and Pucca houses.</li>
+                    <li class="guj-label">ઘર આપણને રક્ષણ આપે છે.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="topic-card">
+            <span class="icon-3d">🚀</span>
+            <h2>Travel & Transport</h2>
+            <span class="guj-label">મુસાફરી અને વાહનો</span>
+            
+            <div class="content-box">
+                <ul>
+                    <li><b>Land:</b> Car, Bus, Train.</li>
+                    <li><b>Air & Water:</b> Plane and Ship.</li>
+                    <li class="guj-label">વાહનો આપણને દૂર લઈ જાય છે.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="topic-card">
+            <span class="icon-3d">🎨</span>
+            <h2>Things We Make & Do</h2>
+            <span class="guj-label">આપણે જે કરીએ છીએ</span>
+            
+            <div class="content-box">
+                <ul>
+                    <li><b>Work:</b> Pottery, Farming, Painting.</li>
+                    <li><b>Play:</b> Games we play together.</li>
+                    <li class="guj-label">આપણે વિવિધ વસ્તુઓ બનાવીએ છીએ.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Digital Gujarat Learning | EVS 3D Notes for Class 2
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 2 Kallol - 3D Learning</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Hind+Vadodara:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-color: #fff9c4;
+            --accent: #ff6f00;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            font-family: 'Hind Vadodara', sans-serif;
+            background: linear-gradient(135deg, #fff9c4 0%, #ffecb3 100%);
+            margin: 0;
+            padding: 20px;
+            perspective: 1500px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border: 2px solid var(--glass-border);
+            transform: translateZ(30px);
+        }
+
+        h1 { color: #e65100; margin: 0; font-size: 2.2rem; }
+
+        /* 3D Grid Layout */
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* 3D Modern Card */
+        .card-3d {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(10deg) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .category-tag {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            transform: translateZ(40px);
+        }
+
+        .icon-box {
+            font-size: 4rem;
+            margin: 20px 0;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+            transform: translateZ(60px); /* Massive pop out */
+        }
+
+        .word-guj {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin: 10px 0;
+            transform: translateZ(50px);
+            display: block;
+        }
+
+        .word-eng {
+            font-size: 1.2rem;
+            color: #666;
+            font-family: 'Poppins', sans-serif;
+            transform: translateZ(30px);
+        }
+
+        .sentence {
+            background: #fff3e0;
+            padding: 10px;
+            border-radius: 15px;
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #e65100;
+            border-left: 5px solid var(--accent);
+            transform: translateZ(20px);
+        }
+
+        footer { text-align: center; padding: 50px; color: #795548; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📖 કલ્લોલ (Kallol) - ધોરણ ૨</h1>
+        <p>શીખીએ ૨ અને ૩ અક્ષરના શબ્દો (Learn 2 & 3 Letter Words)</p>
+    </header>
+
+    <div class="word-grid">
+        
+        <div class="card-3d">
+            <span class="category-tag">૨ અક્ષરના શબ્દો</span>
+            <div class="icon-box">🏠</div>
+            
+            <span class="word-guj">ઘર</span>
+            <span class="word-eng">Ghar (Home)</span>
+            <div class="sentence">મારું ઘર સુંદર છે.</div>
+        </div>
+
+        <div class="card-3d">
+            <span class="category-tag">૨ અક્ષરના શબ્દો</span>
+            <div class="icon-box">🍎</div>
+            
+            <span class="word-guj">ફળ</span>
+            <span class="word-eng">Fal (Fruit)</span>
+            <div class="sentence">તાજાં ફળ ખાઓ.</div>
+        </div>
+
+        <div class="card-3d">
+            <span class="category-tag">૩ અક્ષરના શબ્દો</span>
+            <div class="icon-box">🥣</div>
+            
+            <span class="word-guj">કમળ</span>
+            <span class="word-eng">Kamal (Lotus)</span>
+            <div class="sentence">કમળ તળાવમાં ઉગે છે.</div>
+        </div>
+
+        <div class="card-3d">
+            <span class="category-tag">૩ અક્ષરના શબ્દો</span>
+            <div class="icon-box">🏫</div>
+            
+            <span class="word-guj">નિશાળ</span>
+            <span class="word-eng">Nishal (School)</span>
+            <div class="sentence">ચલો નિશાળે જઈએ.</div>
+        </div>
+
+        <div class="card-3d">
+            <span class="category-tag">૩ અક્ષરના શબ્દો</span>
+            <div class="icon-box">🕊️</div>
+            
+            <span class="word-guj">બતક</span>
+            <span class="word-eng">Batak (Duck)</span>
+            <div class="sentence">બતક પાણીમાં તરે છે.</div>
+        </div>
+
+        <div class="card-3d">
+            <span class="category-tag">૨ અક્ષરના શબ્દો</span>
+            <div class="icon-box">🪜</div>
+            
+            <span class="word-guj">પગ</span>
+            <span class="word-eng">Pag (Leg)</span>
+            <div class="sentence">પગથી ચાલી શકાય.</div>
+        </div>
+
+    </div>
+
+    <footer>
+        © ૨૦૨૬ ડિજિટલ શિક્ષણ ગુજરાત | Class 2 Kallol Series
+    </footer>
+</div>
+
+<script>
+    // Sound support: When clicking a card, it speaks the word
+    document.querySelectorAll('.card-3d').forEach(card => {
+        card.addEventListener('click', () => {
+            const word = card.querySelector('.word-guj').innerText;
+            const sentence = card.querySelector('.sentence').innerText;
+            
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = word + ". " + sentence;
+            msg.lang = 'gu-IN'; // Sets language to Gujarati
+            msg.rate = 0.8;
+            window.speechSynthesis.speak(msg);
+        });
+    });
+</script>
+
+</body>
+</html>

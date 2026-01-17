@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ધોરણ ૫ - ગુજરાતી ક્વિઝ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(rgba(232, 245, 233, 0.85), rgba(200, 230, 201, 0.9)), 
+                        url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* TIMER STYLING */
+        #timer-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1b5e20;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: 60px auto auto auto; /* Added top margin for timer space */
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #1b5e20;
+            text-align: center;
+            border-bottom: 2px solid #2e7d32;
+            padding-bottom: 10px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-left: 5px solid #2e7d32;
+            background: #f9f9f9;
+        }
+
+        .question p {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .options label {
+            display: block;
+            padding: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .options label:hover {
+            background: #e8f5e9;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px #1b5e20;
+        }
+
+        .btn-submit:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px #1b5e20;
+        }
+
+        #result {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: none;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #1b5e20;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="timer-container">⏱️ <span id="timer">03:00</span></div>
+
+<div class="quiz-container">
+    <a href="quiz.html" class="back-home">← પાછા જાઓ</a>
+    <h1>ધોરણ ૫ - ગુજરાતી ક્વિઝ</h1>
+    
+    <form id="quizForm">
+        <div class="question">
+            <p>૧. 'ચબૂતરો' કોના માટે બાંધવામાં આવે છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> પ્રાણીઓ માટે</label>
+                <label><input type="radio" name="q1" value="b"> પક્ષીઓ માટે</label>
+                <label><input type="radio" name="q1" value="c"> મનુષ્યો માટે</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>૨. 'પર્વતતારા' પ્રાર્થના કાવ્યના કવિ કોણ છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> સુરેશ દલાલ</label>
+                <label><input type="radio" name="q2" value="b"> નર્મદ</label>
+                <label><input type="radio" name="q2" value="c"> સુંદરમ્</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>૩. મોચી ભગત સ્વભાવે કેવા હતા?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> લાલચુ</label>
+                <label><input type="radio" name="q3" value="b"> કપટી</label>
+                <label><input type="radio" name="q3" value="c"> પ્રામાણિક</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>૪. 'મહેનતનો રોટલો' પાઠનો પ્રકાર કયો છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> બોધકથા</label>
+                <label><input type="radio" name="q4" value="b"> લોકગીત</label>
+                <label><input type="radio" name="q4" value="c"> નાટક</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>૫. નર્મદા નદી કયા સરોવરમાંથી નીકળે છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> નળ સરોવર</label>
+                <label><input type="radio" name="q5" value="b"> અમરકંટક</label>
+                <label><input type="radio" name="q5" value="c"> નારાયણ સરોવર</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>૬. 'તરણા' શબ્દનો અર્થ શું થાય?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> તણખલું</label>
+                <label><input type="radio" name="q6" value="b"> પથ્થર</label>
+                <label><input type="radio" name="q6" value="c"> પર્વત</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>૭. હિંદુસ્તાન કોનું વતન છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> માત્ર હિંદુઓનું</label>
+                <label><input type="radio" name="q7" value="b"> સૌ ભારતવાસીઓનું</label>
+                <label><input type="radio" name="q7" value="c"> મુસાફરોનું</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>૮. સૂરજ અને ચાંદો કયા કાવ્યમાં આવે છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> સુંદર સુંદર</label>
+                <label><input type="radio" name="q8" value="b"> પર્વતતારા</label>
+                <label><input type="radio" name="q8" value="c"> અલ્લક દલ્લક</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>૯. 'પાદર' શબ્દનો સમાનાર્થી શબ્દ આપો.</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> શહેર</label>
+                <label><input type="radio" name="q9" value="b"> ગામનું ગોંદરું</label>
+                <label><input type="radio" name="q9" value="c"> આંગણું</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>૧૦. ગુજરાતની સૌથી મોટી નદી કઈ છે?</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> તાપી</label>
+                <label><input type="radio" name="q10" value="b"> સાબરમતી</label>
+                <label><input type="radio" name="q10" value="c"> નર્મદા</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" id="submitBtn" onclick="checkScore()">રિઝલ્ટ જુઓ</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    // TIMER LOGIC
+    let timeInSeconds = 180; // 3 minutes
+    let timerInterval;
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            let minutes = Math.floor(timeInSeconds / 60);
+            let seconds = timeInSeconds % 60;
+
+            // Formatting to MM:SS
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+
+            document.getElementById('timer').innerText = `${minutes}:${seconds}`;
+
+            if (timeInSeconds <= 0) {
+                clearInterval(timerInterval);
+                alert("સમય પૂરો થઈ ગયો છે! તમારી ક્વિઝ ઓટોમેટિક સબમિટ થઈ રહી છે.");
+                checkScore();
+            }
+            timeInSeconds--;
+        }, 1000);
+    }
+
+    // SCORE CALCULATION
+    function checkScore() {
+        clearInterval(timerInterval); // Stop timer on manual submit
+        
+        const answers = {
+            q1: "b", q2: "a", q3: "c", q4: "a", q5: "b",
+            q6: "a", q7: "b", q8: "a", q9: "b", q10: "c"
+        };
+        
+        let score = 0;
+        const form = document.getElementById('quizForm');
+        const formData = new FormData(form);
+
+        for (let key in answers) {
+            if (formData.get(key) === answers[key]) {
+                score++;
+            }
+        }
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "તમારો સ્કોર: " + score + " / 10";
+        resultDiv.style.backgroundColor = score >= 5 ? "#c8e6c9" : "#ffcdd2";
+        resultDiv.style.color = score >= 5 ? "#1b5e20" : "#b71c1c";
+        
+        // Disable all inputs after submission
+        const inputs = form.querySelectorAll('input');
+        inputs.forEach(input => input.disabled = true);
+        document.getElementById('submitBtn').disabled = true;
+        document.getElementById('submitBtn').style.opacity = "0.5";
+
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    // Start timer when page loads
+    window.onload = startTimer;
+</script>
+
+</body>
+</html>

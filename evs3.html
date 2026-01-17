@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 3 - Science Quiz (Bilingual)</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #f1f8e9; padding: 20px; color: #333; }
+        .container { max-width: 800px; margin: auto; }
+        
+        /* Box Styling */
+        .box { background: white; margin-bottom: 15px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-left: 6px solid #2e7d32; }
+        
+        /* Timer Styling */
+        #timer-container {
+            background: #fff;
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 2px solid #2e7d32;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 22px;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        #timer { color: #d32f2f; }
+
+        /* Button & Feedback */
+        .btn { background: #2e7d32; color: white; padding: 15px 30px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 18px; width: 100%; transition: 0.3s; }
+        .btn:hover { background: #1b5e20; }
+        .correct { background-color: #d4edda; border-left: 10px solid #28a745; }
+        .wrong { background-color: #f8d7da; border-left: 10px solid #dc3545; }
+        .feedback { font-weight: bold; margin-top: 10px; display: block; }
+        .guj-text { color: #555; font-style: italic; display: block; margin-top: 4px; font-size: 0.95em; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-bottom: 10px; }
+        #error { color: #dc3545; font-weight: bold; display: none; text-align: center; background: white; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+        #result { text-align: center; margin-top: 20px; font-size: 26px; color: #1b5e20; background: white; padding: 15px; border-radius: 12px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌱 Class 3 - Science Quiz / વિજ્ઞાન ક્વિઝ</h2>
+
+    <div id="timer-container">
+        ⏱️ <span id="timer">03:00</span>
+    </div>
+
+    <p id="error">⚠️ All questions are mandatory! / બધા પ્રશ્નો ફરજિયાત છે!</p>
+    
+    <div id="quiz"></div>
+
+    <button id="submit-btn" class="btn" onclick="checkQuiz()">Submit Answers / જવાબ સબમિટ કરો</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    // 1. Bilingual Question Data for Class 3
+    const q = [
+        {
+            q: "Which of these is an Omnivore?", 
+            gq: "આમાંથી કયું મિશ્રાહારી પ્રાણી છે?", 
+            o: ["Cow (ગાય)", "Lion (સિંહ)", "Bear (રીંછ)", "Deer (હરણ)"], 
+            a: 2
+        },
+        {
+            q: "Plants breathe through tiny holes in leaves called ___.", 
+            gq: "છોડ પાંદડામાં રહેલા નાના છિદ્રો દ્વારા શ્વાસ લે છે, તેને શું કહેવાય?", 
+            o: ["Roots (મૂળ)", "Stems (પ્રકાંડ)", "Stomata (પર્ણરંધ્ર)", "Flowers (ફૂલ)"], 
+            a: 2
+        },
+        {
+            q: "Which gas do humans need to breathe in?", 
+            gq: "મનુષ્યોને શ્વાસ લેવા માટે કયા ગેસની જરૂર હોય છે?", 
+            o: ["Carbon Dioxide (કાર્બન ડાયોક્સાઇડ)", "Oxygen (ઓક્સિજન)", "Nitrogen (નાઈટ્રોજન)", "Hydrogen (હાઈડ્રોજન)"], 
+            a: 1
+        },
+        {
+            q: "How many planets are in our solar system?", 
+            gq: "આપણા સૌરમંડળમાં કેટલા ગ્રહો છે?", 
+            o: ["7 (સાત)", "8 (આઠ)", "9 (નવ)", "10 (દસ)"], 
+            a: 1
+        },
+        {
+            q: "Which animal lives in both land and water?", 
+            gq: "કયું પ્રાણી જમીન અને પાણી બંનેમાં રહે છે?", 
+            o: ["Fish (માછલી)", "Frog (દેડકો)", "Monkey (વાંદરો)", "Rabbit (સસલું)"], 
+            a: 1
+        },
+        {
+            q: "The process of a seed growing into a plant is ___.", 
+            gq: "બીજમાંથી છોડ બનવાની પ્રક્રિયાને શું કહેવાય?", 
+            o: ["Digestion (પાચન)", "Germination (અંકુરણ)", "Rotation (પરિભ્રમણ)", "Evaporation (બાષ્પીભવન)"], 
+            a: 1
+        },
+        {
+            q: "Which part of the plant carries water to all parts?", 
+            gq: "છોડનો કયો ભાગ બધા ભાગો સુધી પાણી પહોંચાડે છે?", 
+            o: ["Leaf (પાંદડું)", "Root (મૂળ)", "Stem (થડ/પ્રકાંડ)", "Fruit (ફળ)"], 
+            a: 2
+        },
+        {
+            q: "Which of these is a non-living thing?", 
+            gq: "આમાંથી કઈ નિર્જીવ વસ્તુ છે?", 
+            o: ["Cat (બિલાડી)", "Tree (ઝાડ)", "Cloud (વાદળ)", "Bird (પક્ષી)"], 
+            a: 2
+        },
+        {
+            q: "Our heart is protected by the ___.", 
+            gq: "આપણું હૃદય ___ દ્વારા સુરક્ષિત છે.", 
+            o: ["Skull (ખોપરી)", "Rib cage (પાંસળીનું પાંજરું)", "Backbone (કરોડરજ્જુ)", "Skin (ચામડી)"], 
+            a: 1
+        },
+        {
+            q: "The moon shines because it reflects light from the ___.", 
+            gq: "ચંદ્ર પ્રકાશિત દેખાય છે કારણ કે તે ___ ના પ્રકાશનું પરાવર્તન કરે છે.", 
+            o: ["Earth (પૃથ્વી)", "Stars (તારા)", "Sun (સૂર્ય)", "Mars (મંગળ)"], 
+            a: 2
+        }
+    ];
+
+    // 2. Timer Logic (MM:SS)
+    let timeLeft = 180;
+    const timerElement = document.getElementById('timer');
+
+    const countdown = setInterval(() => {
+        timeLeft--;
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        timerElement.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            alert("Time is up! Submitting your quiz.");
+            checkQuiz();
+        }
+    }, 1000);
+
+    // 3. Render Questions
+    function load() {
+        let h = "";
+        q.forEach((e, i) => {
+            h += `<div class="box" id="b${i}">
+                    <b>${i+1}. ${e.q}</b>
+                    <span class="guj-text">${e.gq}</span>
+                    ${e.o.map((opt, j) => `<label style="display:block; margin-bottom:8px; cursor:pointer;">
+                        <input type="radio" name="q${i}" value="${j}"> ${opt}
+                    </label>`).join("")}
+                    <span id="f${i}" class="feedback"></span>
+                  </div>`;
+        });
+        document.getElementById('quiz').innerHTML = h;
+    }
+
+    // 4. Scoring Logic
+    function checkQuiz() {
+        let score = 0;
+        let complete = true;
+
+        for(let i=0; i<q.length; i++) {
+            if(!document.querySelector(`input[name="q${i}"]:checked`)) { complete = false; break; }
+        }
+
+        if(!complete && timeLeft > 0) {
+            document.getElementById('error').style.display = "block";
+            window.scrollTo(0, 0);
+            return;
+        }
+
+        document.getElementById('error').style.display = "none";
+        clearInterval(countdown);
+        document.getElementById('submit-btn').style.display = "none";
+
+        q.forEach((e, i) => {
+            let selected = document.querySelector(`input[name="q${i}"]:checked`);
+            let selValue = selected ? parseInt(selected.value) : -1;
+            let block = document.getElementById(`b${i}`);
+            let feed = document.getElementById(`f${i}`);
+
+            if(selValue === e.a) {
+                score++;
+                block.className = "box correct";
+                feed.innerHTML = "Correct! ✅ / સાચું!";
+            } else {
+                block.className = "box wrong";
+                feed.innerHTML = "Wrong! ❌ Answer: " + e.o[e.a];
+            }
+            
+            // Disable all inputs after submission
+            let opts = document.getElementsByName(`q${i}`);
+            opts.forEach(opt => opt.disabled = true);
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `Final Score: ${score}/10 <br> <button class="btn" onclick="location.reload()" style="width:auto; margin-top:15px; padding:10px 20px;">Try Again</button>`;
+        resultDiv.scrollIntoView();
+    }
+
+    load();
+</script>
+
+</body>
+</html>

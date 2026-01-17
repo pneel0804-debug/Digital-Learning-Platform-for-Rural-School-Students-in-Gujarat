@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 1 EVS Quiz - GSEB</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), 
+                        url('https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* TIMER BOX */
+        #timer-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ff5722;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .btn-3d {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            background-color: #2e7d32;
+            border-radius: 8px;
+            box-shadow: 0 4px #1b5e20;
+            transition: all 0.1s;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .btn-3d:active {
+            box-shadow: 0 2px #1b5e20;
+            transform: translateY(2px);
+        }
+
+        .quiz-container {
+            max-width: 650px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #1b5e20; text-align: center; }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-bottom: 2px dashed #eee;
+        }
+
+        .question p {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .options label {
+            display: block;
+            padding: 12px;
+            margin: 5px 0;
+            background: #f9f9f9;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .options label:hover { background: #e8f5e9; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px #1b5e20;
+        }
+
+        #result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: none;
+            padding: 20px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="timer-box">Time: <span id="timer">03:00</span></div>
+
+<div class="quiz-container">
+    <a href="index.html" class="btn-3d">🏠 Home</a>
+    <h1>Class 1 EVS Quiz</h1>
+    
+    <form id="quizForm">
+        <div class="question">
+            <p>1. Which part of the body helps you to see?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> Nose</label>
+                <label><input type="radio" name="q1" value="b"> Eyes</label>
+                <label><input type="radio" name="q1" value="c"> Ears</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>2. Who is your father's father?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> Uncle</label>
+                <label><input type="radio" name="q2" value="b"> Grandfather</label>
+                <label><input type="radio" name="q2" value="c"> Brother</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>3. Which animal gives us milk?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> Lion</label>
+                <label><input type="radio" name="q3" value="b"> Cow</label>
+                <label><input type="radio" name="q3" value="c"> Dog</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>4. Which of these is a fruit?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> Potato</label>
+                <label><input type="radio" name="q4" value="b"> Apple</label>
+                <label><input type="radio" name="q4" value="c"> Onion</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>5. We should brush our teeth ______ a day.</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> Twice (2 times)</label>
+                <label><input type="radio" name="q5" value="b"> Zero times</label>
+                <label><input type="radio" name="q5" value="c"> Once a week</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>6. Birds use ______ to fly in the sky.</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> Legs</label>
+                <label><input type="radio" name="q6" value="b"> Wings</label>
+                <label><input type="radio" name="q6" value="c"> Hands</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>7. What color is the leaf of a plant?</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> Red</label>
+                <label><input type="radio" name="q7" value="b"> Blue</label>
+                <label><input type="radio" name="q7" value="c"> Green</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>8. Which sense organ helps you to taste food?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> Tongue</label>
+                <label><input type="radio" name="q8" value="b"> Skin</label>
+                <label><input type="radio" name="q8" value="c"> Nose</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>9. A house made of snow is called an ______.</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> Hut</label>
+                <label><input type="radio" name="q9" value="b"> Igloo</label>
+                <label><input type="radio" name="q9" value="c"> Tent</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>10. We get water from ______.</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> Rain</label>
+                <label><input type="radio" name="q10" value="b"> Fire</label>
+                <label><input type="radio" name="q10" value="c"> Food</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" id="subBtn" onclick="submitQuiz()">Finish Quiz</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    let secondsLeft = 180;
+    let timer = document.getElementById('timer');
+    
+    let countdown = setInterval(function() {
+        let mins = Math.floor(secondsLeft / 60);
+        let secs = secondsLeft % 60;
+        timer.innerHTML = (mins < 10 ? '0' : '') + mins + ":" + (secs < 10 ? '0' : '') + secs;
+        
+        if (secondsLeft <= 0) {
+            clearInterval(countdown);
+            alert("Time is Up!");
+            submitQuiz();
+        }
+        secondsLeft--;
+    }, 1000);
+
+    function submitQuiz() {
+        clearInterval(countdown);
+        const answers = {
+            q1: "b", q2: "b", q3: "b", q4: "b", q5: "a",
+            q6: "b", q7: "c", q8: "a", q9: "b", q10: "a"
+        };
+        
+        let score = 0;
+        let form = document.getElementById('quizForm');
+        let data = new FormData(form);
+
+        for (let key in answers) {
+            if (data.get(key) === answers[key]) {
+                score++;
+            }
+        }
+
+        let resDiv = document.getElementById('result');
+        resDiv.style.display = "block";
+        resDiv.innerHTML = "You Scored: " + score + " / 10";
+        resDiv.style.background = score >= 5 ? "#c8e6c9" : "#ffcdd2";
+        resDiv.style.color = score >= 5 ? "#1b5e20" : "#b71c1c";
+
+        form.querySelectorAll('input').forEach(input => input.disabled = true);
+        document.getElementById('subBtn').disabled = true;
+        document.getElementById('subBtn').style.opacity = "0.5";
+    }
+</script>
+
+</body>
+</html>

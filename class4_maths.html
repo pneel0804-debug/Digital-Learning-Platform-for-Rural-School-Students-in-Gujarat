@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 4 Maths - 3D Digital Learning</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.85);
+            --primary-math: #2196f3;
+            --accent-math: #ff5722;
+            --bg-math: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+            margin: 0;
+            padding: 20px;
+            perspective: 1500px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-bottom: 6px solid var(--primary-math);
+        }
+
+        .math-card {
+            background: var(--glass);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transform-style: preserve-3d;
+            transition: 0.5s;
+        }
+
+        .math-card:hover {
+            transform: rotateX(2deg) rotateY(-2deg) translateZ(10px);
+        }
+
+        .content { flex: 1.5; min-width: 300px; transform: translateZ(20px); }
+        .visual-3d-box {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+            transform: translateZ(40px);
+            border: 2px solid #e3f2fd;
+        }
+
+        h2 { color: var(--primary-math); margin-top: 0; font-size: 1.5rem; }
+        h3 { color: var(--accent-math); font-size: 1.1rem; }
+
+        .unit-badge {
+            background: #e1f5fe;
+            color: #01579b;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .formula-box {
+            background: #fff3e0;
+            padding: 10px;
+            border-radius: 10px;
+            border-left: 5px solid #ff9800;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+
+        .grid-icon { font-size: 3rem; margin-bottom: 10px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📐 Advanced Mathematics Hub</h1>
+        <p>Class 4 - Gujarat Government Curriculum</p>
+    </header>
+
+    <section class="math-card">
+        <div class="content">
+            <span class="unit-badge">Number System</span>
+            <h2>🔢 Numbers up to 10,000</h2>
+            <p>Moving beyond Hundreds to the <b>Thousands (Th)</b> place.</p>
+            <ul>
+                <li><b>Th</b> | H | T | O</li>
+                <li><b>5</b> | 4 | 3 | 2 = Five Thousand Four Hundred Thirty-Two.</li>
+            </ul>
+        </div>
+        <div class="visual-3d-box">
+            <span class="grid-icon">🧊</span>
+            
+            <p><b>Place Value Blocks</b></p>
+        </div>
+    </section>
+
+    <section class="math-card">
+        <div class="content">
+            <span class="unit-badge">Operations</span>
+            <h2>➕ Multi-digit Arithmetic</h2>
+            <p>Long Multiplication and Division with <b>Remainders</b>.</p>
+            <div class="formula-box">Dividend = (Divisor × Quotient) + Remainder</div>
+        </div>
+        <div class="visual-3d-box">
+            <span class="grid-icon">🧮</span>
+            
+            <p><b>Division Anatomy</b></p>
+        </div>
+    </section>
+
+    <section class="math-card">
+        <div class="content">
+            <span class="unit-badge">Geometry</span>
+            <h2>📐 Shapes & Angles</h2>
+            <p>Introduction to three types of angles:</p>
+            <ul>
+                <li><b>Acute:</b> Less than 90° (Sharp)</li>
+                <li><b>Right:</b> Exactly 90° (L-shape)</li>
+                <li><b>Obtuse:</b> More than 90° (Wide)</li>
+            </ul>
+        </div>
+        <div class="visual-3d-box">
+            
+            <p><b>Angle Types</b></p>
+            <span class="grid-icon">🦋</span>
+            <p><i>Symmetry in Nature</i></p>
+        </div>
+    </section>
+
+    <section class="math-card">
+        <div class="content">
+            <span class="unit-badge">Applied Measurement</span>
+            <h2>📏 Perimeter & Area</h2>
+            <p>Measuring the boundary and the space inside.</p>
+            <div class="formula-box">
+                Perimeter = Sum of all sides<br>
+                Area = Count the square units
+            </div>
+            <p><b>Clock:</b> Analog (Hands) vs Digital (Numbers).</p>
+        </div>
+        <div class="visual-3d-box">
+            <span class="grid-icon">🏁</span>
+            
+            <p><b>Grid Measurement</b></p>
+        </div>
+    </section>
+
+    <section class="math-card">
+        <div class="content">
+            <span class="unit-badge">Data Handling</span>
+            <h2>📊 Graphs & Charts</h2>
+            <p>Turning numbers into pictures using <b>Bar Graphs</b> and <b>Pictographs</b>.</p>
+        </div>
+        <div class="visual-3d-box">
+            
+            <span class="grid-icon">📈</span>
+            <p><b>Data Visuals</b></p>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 2 English - 3D Learning Hub</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.9);
+            --border: rgba(255, 255, 255, 0.4);
+            --noun-color: #ff5722;
+            --verb-color: #2196f3;
+            --pronoun-color: #9c27b0;
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            perspective: 1200px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            border: 2px solid white;
+            transform: translateZ(30px);
+        }
+
+        h1 { margin: 0; color: #1a237e; font-size: 2.2rem; }
+
+        /* Modern 3D Card */
+        .grammar-card {
+            background: var(--glass);
+            border-radius: 30px;
+            padding: 35px;
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease;
+        }
+
+        .grammar-card:hover {
+            transform: rotateX(2deg) rotateY(-2deg);
+        }
+
+        .content { transform: translateZ(40px); }
+
+        .visual-3d-box {
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+            transform: translateZ(60px);
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        .emoji-float {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Styling for Labels */
+        .tag {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .noun-bg { background: var(--noun-color); }
+        .verb-bg { background: var(--verb-color); }
+        .pronoun-bg { background: var(--pronoun-color); }
+
+        h2 { font-size: 1.8rem; margin-top: 5px; }
+        p { color: #555; line-height: 1.6; }
+
+        .example-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .example-list li {
+            background: rgba(255,255,255,0.5);
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 12px;
+            border-left: 5px solid #ccc;
+            transition: 0.3s;
+        }
+
+        .example-list li:hover {
+            transform: translateX(10px) translateZ(20px);
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .grammar-card { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📖 English Grammar Adventure</h1>
+        <p style="font-weight: 600; color: #5c6bc0;">Class 2 | Digital Notes</p>
+    </header>
+
+    <section class="grammar-card">
+        <div class="content">
+            <span class="tag noun-bg">Naming Words</span>
+            <h2>Nouns</h2>
+            <p>A <b>Noun</b> is a name of a person, place, animal, or thing.</p>
+            <ul class="example-list">
+                <li style="border-color: var(--noun-color)"><b>Person:</b> Rahul, Teacher</li>
+                <li style="border-color: var(--noun-color)"><b>Place:</b> School, Gujarat</li>
+                <li style="border-color: var(--noun-color)"><b>Animal:</b> Lion, Cow</li>
+                <li style="border-color: var(--noun-color)"><b>Thing:</b> Pen, Table</li>
+            </ul>
+        </div>
+        <div class="visual-3d-box">
+            <div class="emoji-float">🏠</div>
+            <p><b>A House is a Noun</b></p>
+            <p style="font-size: 0.8rem; color: #888;">(Naming a Place)</p>
+            
+        </div>
+    </section>
+
+    <section class="grammar-card">
+        <div class="content">
+            <span class="tag pronoun-bg">Replacing Words</span>
+            <h2>Pronouns</h2>
+            <p>A <b>Pronoun</b> is a word used in place of a Noun.</p>
+            <ul class="example-list">
+                <li style="border-color: var(--pronoun-color)"><b>He:</b> for a boy</li>
+                <li style="border-color: var(--pronoun-color)"><b>She:</b> for a girl</li>
+                <li style="border-color: var(--pronoun-color)"><b>It:</b> for animals or things</li>
+                <li style="border-color: var(--pronoun-color)"><b>They:</b> for many people</li>
+            </ul>
+        </div>
+        <div class="visual-3d-box">
+            <div class="emoji-float">🙋‍♂️</div>
+            <p><b>"He" is a Pronoun</b></p>
+            <p style="font-size: 0.8rem; color: #888;">(Replaces a Boy's name)</p>
+            [Image illustrating pronouns showing 'He' for a boy, 'She' for a girl, and 'It' for a dog]
+        </div>
+    </section>
+
+    <section class="grammar-card">
+        <div class="content">
+            <span class="tag verb-bg">Doing Words</span>
+            <h2>Action Words (Verbs)</h2>
+            <p><b>Verbs</b> tell us what someone or something is doing.</p>
+            <ul class="example-list">
+                <li style="border-color: var(--verb-color)"><b>Run:</b> The boy can run.</li>
+                <li style="border-color: var(--verb-color)"><b>Eat:</b> I eat an apple.</li>
+                <li style="border-color: var(--verb-color)"><b>Sleep:</b> Birds sleep in nests.</li>
+                <li style="border-color: var(--verb-color)"><b>Play:</b> We play cricket.</li>
+            </ul>
+        </div>
+        <div class="visual-3d-box">
+            <div class="emoji-float">🏃‍♂️</div>
+            <p><b>"Run" is a Verb</b></p>
+            <p style="font-size: 0.8rem; color: #888;">(Shows an Action)</p>
+            [Image showing action verbs like running, jumping, eating, and reading]
+        </div>
+    </section>
+
+    <footer style="text-align: center; color: #777;">
+        © 2026 Digital Gujarat Education Portal
+    </footer>
+</div>
+
+</body>
+</html>

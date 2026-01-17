@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Quiz - English & Gujarati</title>
+    <style>
+        :root {
+            --primary: #1976d2;
+            --success: #28a745;
+            --danger: #dc3545;
+            --bg: #e3f2fd;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg); 
+            padding: 15px; 
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container { max-width: 700px; width: 100%; }
+
+        h2 { text-align: center; color: #0d47a1; margin-bottom: 10px; }
+
+        /* Timer UI */
+        #timer-container {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 2px solid var(--danger);
+        }
+
+        #timer {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--danger);
+            display: block;
+        }
+
+        .timer-label { font-size: 14px; color: #666; }
+
+        /* Quiz Box UI */
+        .box { 
+            background: white; 
+            margin-bottom: 20px; 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+            border-left: 5px solid var(--primary);
+        }
+
+        .question-text { font-size: 18px; font-weight: bold; margin-bottom: 5px; display: block; }
+        .gujarati-text { color: #555; font-style: italic; display: block; margin-bottom: 15px; font-size: 16px; }
+
+        .option-label {
+            display: block;
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option-label:hover { background: #e9ecef; }
+        input[type="radio"] { margin-right: 10px; transform: scale(1.2); }
+
+        /* Feedback Colors */
+        .correct { background-color: #d4edda !important; border-left: 10px solid var(--success); }
+        .wrong { background-color: #f8d7da !important; border-left: 10px solid var(--danger); }
+        .feedback { font-weight: bold; margin-top: 10px; display: block; }
+
+        .btn { 
+            background: var(--primary); 
+            color: white; 
+            padding: 15px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 18px; 
+            width: 100%; 
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        #error { color: var(--danger); text-align: center; font-weight: bold; display: none; margin-bottom: 10px; }
+        #result { text-align: center; font-size: 24px; margin-top: 20px; padding: 20px; background: white; border-radius: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🧮 Maths Quiz class 1 / ગણિત ક્વિઝ</h2>
+
+    <div id="timer-container">
+        <span class="timer-label">TIME LEFT / બાકી સમય</span>
+        <span id="timer">04:00</span>
+    </div>
+
+    <div id="error">⚠️ Please answer all questions! / બધા પ્રશ્નોના જવાબ આપો!</div>
+    
+    <div id="quiz"></div>
+
+    <button id="submit-btn" class="btn" onclick="checkQuiz()">Submit Quiz / ક્વિઝ સબમિટ કરો</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    // 1. Question Bank
+    const q = [
+        {q: "What is 2 + 3?", gq: "૨ + ૩ કેટલા થાય?", o: ["4", "5", "6", "7"], go: ["૪", "૫", "૬", "૭"], a: 1},
+        {q: "Which number comes after 19?", gq: "૧૯ પછી કઈ સંખ્યા આવે?", o: ["18", "20", "21", "22"], go: ["૧૮", "૨૦", "૨૧", "૨૨"], a: 1},
+        {q: "A triangle has how many sides?", gq: "ત્રિકોણને કેટલી બાજુઓ હોય છે?", o: ["2", "3", "4", "5"], go: ["૨", "૩", "૪", "૫"], a: 1},
+        {q: "What is 10 - 4?", gq: "૧૦ - ૪ કેટલા થાય?", o: ["5", "6", "7", "8"], go: ["૫", "૬", "૭", "૮"], a: 1},
+        {q: "Which is the smallest number?", gq: "આમાંથી સૌથી નાની સંખ્યા કઈ છે?", o: ["12", "5", "25", "9"], go: ["૧૨", "૫", "૨૫", "૯"], a: 1},
+        {q: "5, 10, 15, __? (What is next?)", gq: "૫, ૧૦, ૧૫, __? (હવે શું આવશે?)", o: ["16", "20", "25", "30"], go: ["૧૬", "૨૦", "૨૫", "૩૦"], a: 1},
+        {q: "How many fingers do you have on one hand?", gq: "એક હાથમાં કેટલી આંગળીઓ હોય છે?", o: ["4", "5", "10", "6"], go: ["૪", "૫", "૧૦", "૬"], a: 1},
+        {q: "Which shape is round like a ball?", gq: "કયો આકાર દડા જેવો ગોળ હોય છે?", o: ["Square", "Circle", "Triangle", "Rectangle"], go: ["ચોરસ", "વર્તુળ (ગોળ)", "ત્રિકોણ", "લંબચોરસ"], a: 1},
+        {q: "What is 0 + 8?", gq: "૦ + ૮ કેટલા થાય?", o: ["0", "8", "80", "1"], go: ["૦", "૮", "૮૦", "૧"], a: 1},
+        {q: "Which is more: 15 or 51?", gq: "કઈ સંખ્યા મોટી છે: ૧૫ કે ૫૧?", o: ["15", "51", "Equal", "None"], go: ["૧૫", "૫૧", "સરખી", "કોઈ નહીં"], a: 1}
+    ];
+
+    // 2. Timer Logic
+    let timeLeft = 240; // 4 minutes in seconds
+    const timerElement = document.getElementById('timer');
+
+    const countdown = setInterval(() => {
+        timeLeft--;
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        
+        // Formats seconds to always show 2 digits (e.g., 03:09 instead of 03:9)
+        timerElement.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            alert("Time is up! Submitting automatically.");
+            checkQuiz();
+        }
+    }, 1000);
+
+    // 3. Render Quiz
+    function load() {
+        let h = "";
+        q.forEach((e, i) => {
+            h += `
+            <div class="box" id="b${i}">
+                <span class="question-text">${i+1}. ${e.q}</span>
+                <span class="gujarati-text">${e.gq}</span>
+                ${e.o.map((opt, j) => `
+                    <label class="option-label">
+                        <input type="radio" name="q${i}" value="${j}"> ${opt} (${e.go[j]})
+                    </label>
+                `).join("")}
+                <span id="f${i}" class="feedback"></span>
+            </div>`;
+        });
+        document.getElementById('quiz').innerHTML = h;
+    }
+
+    // 4. Scoring Logic
+    function checkQuiz() {
+        let score = 0;
+        let answeredCount = 0;
+
+        // Validation: Check if all questions are answered
+        for(let i=0; i<q.length; i++) {
+            if(document.querySelector(`input[name="q${i}"]:checked`)) answeredCount++;
+        }
+
+        if(answeredCount < q.length && timeLeft > 0) {
+            document.getElementById('error').style.display = "block";
+            window.scrollTo(0,0);
+            return;
+        }
+
+        // Processing Results
+        document.getElementById('error').style.display = "none";
+        clearInterval(countdown); // Stop the clock
+        document.getElementById('submit-btn').style.display = "none"; // Hide button
+
+        q.forEach((e, i) => {
+            let selected = document.querySelector(`input[name="q${i}"]:checked`);
+            let userAns = selected ? parseInt(selected.value) : -1;
+            let block = document.getElementById(`b${i}`);
+            let feed = document.getElementById(`f${i}`);
+
+            if(userAns === e.a) {
+                score++;
+                block.className = "box correct";
+                feed.innerHTML = "Correct! ✅ / સાચું!";
+                feed.style.color = "var(--success)";
+            } else {
+                block.className = "box wrong";
+                feed.innerHTML = `Wrong! ❌ Correct Answer: ${e.o[e.a]} (${e.go[e.a]})`;
+                feed.style.color = "var(--danger)";
+            }
+        });
+
+        // Show Final Score
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `
+            <strong>Quiz Finished!</strong><br>
+            Score: ${score} / ${q.length}<br>
+            <button class="btn" onclick="location.reload()" style="width:auto; padding:10px 20px;">Try Again</button>
+        `;
+        resultDiv.scrollIntoView();
+    }
+
+    load();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 4 Kuhu - 3D Literary Hub</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind+Vadodara:wght@400;600&display=swap');
+
+        :root {
+            --bg: #fdf6e3;
+            --accent: #e67e22;
+            --primary: #2c3e50;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Poppins', 'Hind Vadodara', sans-serif;
+            background: linear-gradient(135deg, #fdf6e3 0%, #eee8d5 100%);
+            margin: 0;
+            padding: 20px;
+            color: var(--primary);
+            perspective: 1500px;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        header {
+            text-align: center;
+            padding: 40px;
+            background: var(--glass);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.3);
+            margin-bottom: 50px;
+            transform: translateZ(30px);
+        }
+
+        h1 { color: #856404; font-size: 2.5rem; margin-bottom: 5px; }
+        .sub-title { color: #b58900; font-weight: 600; }
+
+        /* 3D Genre Shelf */
+        .shelf {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .book-card {
+            height: 400px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .book-card:hover {
+            transform: rotateY(-15deg) rotateX(5deg);
+        }
+
+        .book-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 15px 30px 30px 15px;
+            box-shadow: 15px 15px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+            border-left: 10px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .genre-tag {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            align-self: flex-start;
+            transform: translateZ(40px);
+        }
+
+        h3 { font-size: 1.8rem; color: #d35400; margin: 15px 0; transform: translateZ(50px); }
+        
+        .vocab-box {
+            background: #fdf2e9;
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 5px solid var(--accent);
+            transform: translateZ(30px);
+        }
+
+        .word-item { font-weight: 700; color: #a04000; }
+        .meaning { font-size: 0.9rem; color: #5d6d7e; display: block; }
+
+        /* Floating 3D Elements */
+        .floating-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin: 20px 0;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+            transform: translateZ(60px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #93a1a1;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📚 કુહૂ (Kuhu) - ધોરણ ૪</h1>
+        <p class="sub-title">ગુજરાતી ભાષા અને સાહિત્યની દુનિયા (Digital Literacy Hub)</p>
+    </header>
+
+    <div class="shelf">
+        <div class="book-card">
+            <div class="book-inner">
+                <span class="genre-tag">લોકવાર્તા (Folklore)</span>
+                <h3>ગપસપ ગોષ્ઠિ</h3>
+                <div class="floating-icon">🦁</div>
+                <div class="vocab-box">
+                    <span class="word-item">યુક્તિ (Strategy)</span>
+                    <span class="meaning">કોઈ કામ પાર પાડવા માટે વિચારેલો રસ્તો.</span>
+                </div>
+                <p style="font-size: 0.8rem;">વર્ણનાત્મક શબ્દો અને વાર્તા કળા શીખો.</p>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <div class="book-inner" style="border-left-color: #27ae60;">
+                <span class="genre-tag" style="background:#27ae60;">કાવ્ય (Poetry)</span>
+                <h3>ઠંડી (કવિતા)</h3>
+                <div class="floating-icon">❄️</div>
+                <div class="vocab-box" style="background: #e8f8f5; border-right-color: #27ae60;">
+                    <span class="word-item">હૂંફ (Warmth)</span>
+                    <span class="meaning">ગરમાવો અથવા મીઠી ગરમી.</span>
+                </div>
+                <p style="font-size: 0.8rem;">લય, પ્રાસ અને અલંકારની સમજ મેળવો.</p>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <div class="book-inner" style="border-left-color: #2980b9;">
+                <span class="genre-tag" style="background:#2980b9;">વર્ણનાત્મક (Descriptive)</span>
+                <h3>પતંગિયું</h3>
+                <div class="floating-icon">🦋</div>
+                <div class="vocab-box" style="background: #ebf5fb; border-right-color: #2980b9;">
+                    <span class="word-item">કુતૂહલ (Curiosity)</span>
+                    <span class="meaning">નવું જાણવાની પ્રબળ ઈચ્છા.</span>
+                </div>
+                <p style="font-size: 0.8rem;">પ્રકૃતિ અને જીવજંતુઓનું સૂક્ષ્મ અવલોકન.</p>
+            </div>
+        </div>
+    </div>
+
+    <section style="background: white; border-radius: 30px; padding: 40px; margin-top: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+        <h2 style="color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px;">📖 શબ્દ ભંડોળ વધારો (Vocabulary Expansion)</h2>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+            <div style="flex: 1; min-width: 250px; background: #fdf6e3; padding: 20px; border-radius: 20px;">
+                <h4 style="margin-top: 0;">પર્યાયવાચી શબ્દો</h4>
+                <p>આકાશ - નભ, ગગન<br>ધરતી - પૃથ્વી, જમીન</p>
+            </div>
+            <div style="flex: 1; min-width: 250px; background: #fdf6e3; padding: 20px; border-radius: 20px;">
+                <h4 style="margin-top: 0;">વિરોધી શબ્દો</h4>
+                <p>ઉજાસ ✖ અંધકાર<br>મિત્ર ✖ શત્રુ</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        © 2026 Kuhu Digital Learning - GCERT Gujarat
+    </div>
+</div>
+
+</body>
+</html>

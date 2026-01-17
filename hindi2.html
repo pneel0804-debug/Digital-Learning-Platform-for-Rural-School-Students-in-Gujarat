@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>कक्षा 2 - हिंदी प्रश्नोत्तरी</title>
+    <style>
+        body { font-family: 'Arial'; background: #fff9c4; padding: 20px; }
+        .box { background: white; margin-bottom: 15px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background: #fbc02d; color: black; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .correct { background-color: #d4edda; border-left: 10px solid #28a745; }
+        .wrong { background-color: #f8d7da; border-left: 10px solid #dc3545; }
+        .feedback { font-weight: bold; margin-top: 8px; display: block; }
+        #error { color: #dc3545; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+    <h2>🇮🇳 कक्षा 2 - हिंदी प्रश्नोत्तरी</h2>
+    <p id="error">⚠️ सभी उत्तर देना अनिवार्य है!</p>
+    <div id="quiz"></div>
+    <button class="btn" onclick="checkQuiz()">स्कोर देखें</button>
+    <h3 id="result"></h3>
+    <body>
+
+    <div id="timer-container">
+        Time Left: <span id="timer">120</span>s
+    </div>
+
+    <script>
+        // Set the starting time in seconds
+        let timeLeft = 120;
+        const timerElement = document.getElementById('timer');
+
+        // Update the countdown every 1 second
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                alert("Time is up! Submitting your quiz.");
+                // You can add code here to auto-submit the form
+            }
+        }, 1000);
+    </script>
+
+</body>
+
+    <script>
+        const q = [
+            {q:"'हाथी' का स्त्रीलिंग क्या है?", o:["हाथिन","हथिनी","हाथनी","हाथ"], a:1},
+            {q:"इनमें से कौन सा शब्द 'संज्ञा' (Noun) है?", o:["धीरे","सुंदर","राम","खेलना"], a:2},
+            {q:"'दिन' का विलोम शब्द क्या है?", o:["सुबह","शाम","रात","दोपहर"], a:2},
+            {q:"भारत की राष्ट्रीय भाषा कौन सी है?", o:["अंग्रेजी","हिंदी","मराठी","गुजराती"], a:1},
+            {q:"एक साल में कितने महीने होते हैं?", o:["10","11","12","13"], a:2},
+            {q:"'पेड़' का पर्यायवाची शब्द क्या है?", o:["जल","पर्वत","वृक्ष","आकाश"], a:2},
+            {q:"तितली के पंख कैसे होते हैं?", o:["काले","रंग-बिरंगे","सफ़ेद","नीले"], a:1},
+            {q:"'सूरज' कहाँ से निकलता है?", o:["पूर्व","पश्चिम","उत्तर","दक्षिण"], a:0},
+            {q:"हवा महल कहाँ स्थित है?", o:["दिल्ली","जयपुर","आगरा","मुंबई"], a:1},
+            {q:"हमारे कितने कान होते हैं?", o:["एक","दो","तीन","चार"], a:1}
+        ];
+        function load() {
+            let h = "";
+            q.forEach((e, i) => {
+                h += `<div class="box" id="b${i}"><b>${i+1}. ${e.q}</b><br><br>
+                ${e.o.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>`).join("")}
+                <span id="f${i}" class="feedback"></span></div>`;
+            });
+            document.getElementById('quiz').innerHTML = h;
+        }
+        function checkQuiz() {
+            let score = 0; let complete = true;
+            for(let i=0; i<q.length; i++) { if(!document.querySelector(`input[name="q${i}"]:checked`)) { complete = false; break; } }
+            if(!complete) { document.getElementById('error').style.display="block"; return; }
+            document.getElementById('error').style.display="none";
+            q.forEach((e, i) => {
+                let sel = document.querySelector(`input[name="q${i}"]:checked`).value;
+                let block = document.getElementById(`b${i}`);
+                let feed = document.getElementById(`f${i}`);
+                if(parseInt(sel) === e.a) { score++; block.className = "box correct"; feed.innerText = "सही! ✅"; }
+                else { block.className = "box wrong"; feed.innerText = "गलत! सही उत्तर: " + e.o[e.a]; }
+            });
+            document.getElementById('result').innerText = "कुल स्कोर: " + score + "/10";
+        }
+        load();
+    </script>
+</body>
+</html>

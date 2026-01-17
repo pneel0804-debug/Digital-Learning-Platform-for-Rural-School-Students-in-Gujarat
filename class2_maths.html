@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 2 Maths - 3D Digital Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind+Vadodara:wght@400;600&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.9);
+            --math-blue: #0288d1;
+            --math-orange: #f57c00;
+            --math-green: #388e3c;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Poppins', 'Hind Vadodara', sans-serif;
+            background: linear-gradient(135deg, #e0f2f1 0%, #e1f5fe 100%);
+            margin: 0;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            border-bottom: 8px solid var(--math-blue);
+        }
+
+        .card-3d {
+            background: var(--glass);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .card-3d:hover {
+            transform: rotateX(2deg) rotateY(-2deg) translateZ(10px);
+        }
+
+        .theory { flex: 1.5; min-width: 300px; transform: translateZ(20px); }
+        .visual { 
+            flex: 1; 
+            min-width: 280px; 
+            background: white; 
+            border-radius: 20px; 
+            padding: 20px; 
+            text-align: center;
+            transform: translateZ(40px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: var(--math-blue); font-size: 1.6rem; margin-top: 0; }
+        .guj-text { display: block; color: #455a64; font-size: 0.95rem; font-weight: 600; margin-bottom: 15px; }
+
+        .math-box {
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 6px solid var(--math-blue);
+            margin-bottom: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .badge {
+            background: var(--math-orange);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* 3D Icons */
+        .icon-large { font-size: 4rem; display: block; margin-bottom: 10px; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        footer { text-align: center; padding: 30px; color: #78909c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🔢 Class 2 Maths: Magic Numbers</h1>
+        <p>Gujarat State Board | ધોરણ ૨ ગણિત ગમ્મત</p>
+    </header>
+
+    <section class="card-3d">
+        <div class="theory">
+            <h2>💎 Place Value / સ્થાન કિંમત</h2>
+            <span class="guj-text">દશક અને એકમની સમજ (Tens & Ones)</span>
+            <div class="math-box">
+                <b>1 Ten (દશક)</b> = 10 Ones (એકમ)
+            </div>
+            <div class="math-box">
+                <b>Comparing:</b> 56 > 42 <br>
+                <span class="guj-text">મોટી અને નાની સંખ્યાની સરખામણી.</span>
+            </div>
+        </div>
+        <div class="visual">
+            <span class="icon-large">🏗️</span>
+            
+            <div class="grid-2">
+                <div style="background:#e3f2fd; padding:10px; border-radius:10px;"><b>2 Tens</b><br>20</div>
+                <div style="background:#fff3e0; padding:10px; border-radius:10px;"><b>4 Ones</b><br>4</div>
+            </div>
+            <p><b>Total = 24</b></p>
+        </div>
+    </section>
+
+    <section class="card-3d">
+        <div class="theory">
+            <h2>🎈 Fun Addition / સરવાળા-બાદબાકી</h2>
+            <span class="guj-text">તહેવારોના ઉદાહરણ સાથે ગણતરી.</span>
+            <div class="math-box">
+                <b>Scenario:</b> Diwali Sweets!<br>
+                15 Ladoo + 10 Jalebi = 25 Sweets.
+            </div>
+            <div class="math-box">
+                <b>Borrowing (દશકો લેવો):</b> <br>
+                32 - 18 = 14
+            </div>
+        </div>
+        <div class="visual">
+            <span class="icon-large">🎆</span>
+            
+            <div style="font-size: 24px; font-weight: bold; color: var(--math-green);">
+                15 + 10 = 25
+            </div>
+            <p>Happy Diwali Counting!</p>
+        </div>
+    </section>
+
+    <section class="card-3d">
+        <div class="theory">
+            <h2>💰 Money & Time / નાણું અને સમય</h2>
+            <div class="math-box">
+                <b>Money:</b> Indian Rupees (₹)<br>
+                <span class="guj-text">ભારતીય ચલણની ઓળખ.</span>
+            </div>
+            <div class="math-box">
+                <b>Time:</b> 7 Days = 1 Week<br>
+                <span class="guj-text">અઠવાડિયાના દિવસો અને ઋતુઓ.</span>
+            </div>
+        </div>
+        <div class="visual">
+            <span class="icon-large">📅</span>
+             
+            
+            <div class="badge">Currency: ₹10, ₹20, ₹50</div>
+            <p>Monday to Sunday</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Digital Learning Gujarat - Education Department
+    </footer>
+</div>
+
+</body>
+</html>

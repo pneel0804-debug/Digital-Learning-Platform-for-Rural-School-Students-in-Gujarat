@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Login - Digital Learning Gujarat</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            /* Using a high-quality educational background overlay */
+            background: linear-gradient(rgba(27, 94, 32, 0.85), rgba(27, 94, 32, 0.85)), 
+                        url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=1500');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-3d {
+            text-decoration: none;
+            padding: 10px 25px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            background-color: #2e7d32;
+            border-radius: 8px;
+            box-shadow: 0 4px #1b5e20;
+            transition: all 0.1s;
+            margin-bottom: 30px;
+        }
+
+        .btn-3d:active {
+            box-shadow: 0 2px #1b5e20;
+            transform: translateY(2px);
+        }
+
+        .login-container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo-text {
+            color: #1b5e20;
+            font-weight: 600;
+            font-size: 28px;
+            margin-bottom: 0;
+        }
+
+        .sub-text {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline-color: #2e7d32;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            cursor: pointer;
+            font-size: 11px;
+            color: #2e7d32;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .btn-login {
+            background: #2e7d32;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background: #1b5e20;
+        }
+
+        .signup-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-signup {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 20px;
+            border: 2px solid #2e7d32;
+            color: #2e7d32;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-signup:hover {
+            background: #2e7d32;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="btn-3d">🏠 Back to Homepage</a>
+
+    <div class="login-container">
+        <div class="logo-text">Digital Learning</div>
+        <div class="sub-text">Government of Gujarat</div>
+
+        <h3 style="color: #333; margin-top: 10px;">Teacher Login</h3>
+
+        <form action="/login-handler" method="POST">
+            <div class="input-group">
+                <input type="text" name="teacherId" placeholder="Teacher ID / Email" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <span class="toggle-password" onclick="togglePass()">SHOW</span>
+            </div>
+
+            <button type="submit" class="btn-login">Login to Dashboard</button>
+        </form>
+
+        <div class="signup-section">
+            <p style="font-size: 13px; color: #666; margin: 0;">New Teacher?</p>
+            <a href="signup.html" class="btn-signup">Create New Account</a>
+        </div>
+    </div>
+
+    <script>
+        function togglePass() {
+            const passwordField = document.getElementById('password');
+            const toggleText = document.querySelector('.toggle-password');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleText.textContent = 'HIDE';
+            } else {
+                passwordField.type = 'password';
+                toggleText.textContent = 'SHOW';
+            }
+        }
+    </script>
+
+</body>
+</html>

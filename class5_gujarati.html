@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 5: કેકારવ (Kekarav) - Digital Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind+Vadodara:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #ff5722;
+            --secondary: #673ab7;
+            --paper: #fff9e6;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Poppins', 'Hind Vadodara', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            perspective: 1500px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            transform: translateZ(30px);
+            border: 2px solid white;
+        }
+
+        h1 { color: var(--secondary); margin: 0; font-size: 2.5rem; }
+        .sub-tag { color: var(--primary); font-weight: 600; letter-spacing: 1px; }
+
+        /* 3D Content Card */
+        .card-3d {
+            background: var(--glass);
+            border-radius: 40px;
+            padding: 40px;
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .card-3d:hover {
+            transform: rotateY(-5deg) rotateX(2deg);
+        }
+
+        .theory-side { transform: translateZ(40px); }
+        
+        .visual-side {
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            transform: translateZ(60px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+        }
+
+        h2 { color: var(--primary); font-size: 1.8rem; border-bottom: 3px solid var(--primary); display: inline-block; }
+
+        /* Letter Writing Template */
+        .letter-mockup {
+            background: var(--paper);
+            width: 90%;
+            padding: 20px;
+            box-shadow: 5px 5px 0px #e6dfc3;
+            font-family: 'Hind Vadodara', sans-serif;
+            font-size: 14px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .letter-part { color: #d32f2f; font-weight: bold; border-bottom: 1px dashed #bbb; }
+
+        /* Chitra Lekhan Styling */
+        .image-container {
+            width: 100%;
+            height: 200px;
+            background: #e1f5fe;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 2px solid #81d4fa;
+        }
+
+        .point-box {
+            background: #ede7f6;
+            border-left: 6px solid var(--secondary);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            transition: 0.3s;
+        }
+
+        .point-box:hover { transform: translateZ(20px) translateX(10px); background: white; }
+
+        footer { text-align: center; padding: 50px; color: #555; }
+
+        @media (max-width: 850px) {
+            .card-3d { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <p class="sub-tag">GUJARAT BOARD | CLASS 5 | PREPARATORY STAGE</p>
+        <h1>📖 વિષય: ગુજરાતી (કેકારવ)</h1>
+    </header>
+
+    <section class="card-3d">
+        <div class="theory-side">
+            <h2>✉️ પત્ર લેખન (Letter Writing)</h2>
+            <div class="point-box">
+                <b>૧. સરનામું (Address):</b> જમણી બાજુ ઉપરના ખૂણે.<br>
+                <small>Write your address on the top right.</small>
+            </div>
+            <div class="point-box">
+                <b>૨. સંબોધન (Salutation):</b> પૂજ્ય પિતાજી અથવા વહાલા મિત્ર.<br>
+                <small>Respectful greeting for elders/friends.</small>
+            </div>
+            <div class="point-box">
+                <b>૩. લિખિતંગ (Closing):</b> પત્ર પૂરો થાય ત્યારે નીચે જમણી બાજુ.<br>
+                <small>Your signature/name at the bottom right.</small>
+            </div>
+        </div>
+        
+        <div class="visual-side">
+            
+            <div class="letter-mockup">
+                <div style="text-align: right;" class="letter-part">સરનામું અને તારીખ</div>
+                <div class="letter-part">સંબોધન (વહાલા મિત્ર,)</div>
+                <p>સપ્રેમ નમસ્કાર. મજામાં હશો...</p>
+                <p>પત્રનો મુખ્ય વિષય (Body of Letter)...</p>
+                <div style="text-align: right;" class="letter-part">લિ. આપનો મિત્ર</div>
+            </div>
+            <p><b>3D Letter Structure</b></p>
+        </div>
+    </section>
+
+    <section class="card-3d">
+        <div class="theory-side">
+            <h2>🖼️ ચિત્ર લેખન (Picture Reading)</h2>
+            <p>ચિત્ર જોઈને તેને શબ્દોમાં વર્ણવવાની કળા એટલે ચિત્ર લેખન.</p>
+            <div class="point-box">
+                <b>નજર (Observation):</b> ચિત્રમાં કોણ છે? શું કરી રહ્યું છે?<br>
+                <small>Who is in the picture? What are they doing?</small>
+            </div>
+            <div class="point-box">
+                <b>સ્થળ (Place):</b> તે બગીચો છે, શાળા છે કે બજાર?<br>
+                <small>Is it a garden, school, or market?</small>
+            </div>
+            <div class="point-box">
+                <b>વાક્ય રચના (Sentences):</b> નાના અને સચોટ વાક્યો લખો.<br>
+                <small>Use short and clear sentences.</small>
+            </div>
+        </div>
+        
+        <div class="visual-side">
+            
+            <div class="image-container">🎡 🎪 🍦 👨‍👩‍👧‍👦</div>
+            <p><b>નમૂનો (Example):</b><br> "આ મેળાનું ચિત્ર છે. ચકડોળ ગોળ ફરે છે."</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 ડિજિટલ લર્નિંગ ગુજરાત - કેકારવ શ્રેણી
+    </footer>
+</div>
+
+</body>
+</html>

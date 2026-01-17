@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>कक्षा 1 - हिंदी प्रश्नोत्तरी</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #fffde7; padding: 20px; }
+        .box { background: white; margin-bottom: 15px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background: #fbc02d; color: black; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; }
+        .btn:hover { background: #f9a825; }
+        .correct { background-color: #d4edda; border-left: 10px solid #28a745; }
+        .wrong { background-color: #f8d7da; border-left: 10px solid #dc3545; }
+        .feedback { font-weight: bold; margin-top: 8px; display: block; }
+        #error { color: #dc3545; font-weight: bold; display: none; margin-bottom: 15px; }
+        #result { margin-top: 20px; font-size: 24px; color: #f57f17; }
+    </style>
+</head>
+<body>
+    <h2>🇮🇳 कक्षा 1 - हिंदी प्रश्नोत्तरी (Hindi Quiz)</h2>
+    <p id="error">⚠️ कृपया सभी प्रश्नों के उत्तर दें! (Please answer all questions!)</p>
+    
+    <div id="quiz"></div>
+    
+    <button class="btn" onclick="checkQuiz()">सबमिट करें (Submit)</button>
+    <h3 id="result"></h3>
+    <body>
+
+    <div id="timer-container">
+        Time Left: <span id="timer">120</span>s
+    </div>
+
+    <script>
+        // Set the starting time in seconds
+        let timeLeft = 120;
+        const timerElement = document.getElementById('timer');
+
+        // Update the countdown every 1 second
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                alert("Time is up! Submitting your quiz.");
+                // You can add code here to auto-submit the form
+            }
+        }, 1000);
+    </script>
+
+</body>
+
+    <script>
+        const q = [
+            {q: "'अ' के बाद क्या आता है?", o: ["इ", "आ", "उ", "ई"], a: 1},
+            {q: "आम क्या है?", o: ["सब्जी", "मिठाई", "फल", "फूल"], a: 2},
+            {q: "मछली कहाँ रहती है?", o: ["आकाश", "पेड़", "पानी", "घर"], a: 2},
+            {q: "हमारे देश का क्या नाम है?", o: ["नेपाल", "भारत", "चीन", "जापान"], a: 1},
+            {q: "सूरज किस दिशा से निकलता है?", o: ["पश्चिम", "उत्तर", "दक्षिण", "पूर्व"], a: 3},
+            {q: "जंगल का राजा कौन है?", o: ["हाथी", "शेर", "बंदर", "लोमड़ी"], a: 1},
+            {q: "सेब का रंग कैसा होता है?", o: ["नीला", "पीला", "लाल", "हरा"], a: 2},
+            {q: "कबूतर क्या है?", o: ["पशु", "पक्षी", "कीड़ा", "मछली"], a: 1},
+            {q: "इन्द्रधनुष में कितने रंग होते हैं?", o: ["5", "6", "7", "8"], a: 2},
+            {q: "हमें स्वाद का पता कैसे चलता है?", o: ["नाक से", "जीभ से", "कान से", "आँख से"], a: 1}
+        ];
+
+        function loadQuiz() {
+            let html = "";
+            q.forEach((e, i) => {
+                html += `<div class="box" id="b${i}">
+                    <b>${i + 1}. ${e.q}</b><br><br>
+                    ${e.o.map((opt, j) => `
+                        <label>
+                            <input type="radio" name="q${i}" value="${j}"> ${opt}
+                        </label><br>
+                    `).join("")}
+                    <span id="f${i}" class="feedback"></span>
+                </div>`;
+            });
+            document.getElementById('quiz').innerHTML = html;
+        }
+
+        function checkQuiz() {
+            let score = 0;
+            let complete = true;
+
+            // Check if all questions are answered
+            for (let i = 0; i < q.length; i++) {
+                if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+                    complete = false;
+                    break;
+                }
+            }
+
+            if (!complete) {
+                document.getElementById('error').style.display = "block";
+                window.scrollTo(0, 0);
+                return;
+            } else {
+                document.getElementById('error').style.display = "none";
+            }
+
+            // Grade questions
+            q.forEach((e, i) => {
+                let selected = document.querySelector(`input[name="q${i}"]:checked`).value;
+                let block = document.getElementById(`b${i}`);
+                let feed = document.getElementById(`f${i}`);
+                let userAns = parseInt(selected);
+
+                if (userAns === e.a) {
+                    score++;
+                    block.className = "box correct";
+                    feed.innerText = "सही जवाब! ✅";
+                    feed.style.color = "#28a745";
+                } else {
+                    block.className = "box wrong";
+                    feed.innerText = "गलत! सही जवाब: " + e.o[e.a];
+                    feed.style.color = "#dc3545";
+                }
+
+                // Disable choices after submission
+                let options = document.getElementsByName(`q${i}`);
+                options.forEach(opt => opt.disabled = true);
+            });
+
+            document.getElementById('result').innerText = "आपका स्कोर: " + score + "/10";
+        }
+
+        loadQuiz();
+    </script>
+</body>
+</html>

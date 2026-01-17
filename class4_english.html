@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 4 English - 3D Digital Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.85);
+            --border: rgba(255, 255, 255, 0.4);
+            --primary: #2979ff;
+            --accent: #ff3d00;
+            --bg: #f0f2f5;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0f2f1 0%, #ffffff 100%);
+            margin: 0;
+            padding: 20px;
+            perspective: 1500px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+            transform: translateZ(30px);
+        }
+
+        h1 { color: var(--primary); margin: 0; font-size: 2.2rem; }
+
+        /* 3D Content Cards */
+        .card-3d {
+            background: var(--glass);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+
+        .card-3d:hover {
+            transform: rotateX(2deg) rotateY(-2deg) translateZ(10px);
+        }
+
+        .text-content { flex: 1.5; min-width: 300px; transform: translateZ(20px); }
+        
+        .visual-3d {
+            flex: 1;
+            min-width: 280px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+            transform: translateZ(60px); /* Massive Pop-out */
+            text-align: center;
+        }
+
+        /* Poem Section */
+        .poem-box {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 8px solid #ffc107;
+            font-style: italic;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Essay Section */
+        .essay-point {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border: 1px solid #bbdefb;
+            transform: translateZ(10px);
+            transition: 0.3s;
+        }
+
+        .essay-point:hover {
+            transform: translateZ(40px) scale(1.05);
+            background: #2979ff;
+            color: white;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        footer { text-align: center; padding: 40px; color: #78909c; }
+
+        .float-animation {
+            font-size: 5rem;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📚 Class 4 English Digital Notes</h1>
+        <p>Mastering Poetry & Creative Writing</p>
+    </header>
+
+    <section class="card-3d">
+        <div class="text-content">
+            <span class="tag">POEM ANALYSIS</span>
+            <h2 style="color: #ff8f00;">🌬️ The Wind (by R.L. Stevenson)</h2>
+            <div class="poem-box">
+                "I saw you toss the kites on high<br>
+                And blow the birds about the sky;<br>
+                And all around I heard you pass,<br>
+                Like ladies' skirts across the grass--<br>
+                O wind, a-blowing all day long,<br>
+                O wind, that sings so loud a song!"
+            </div>
+            <h3>Summary:</h3>
+            <p>The poet describes the wind as a <b>hidden force</b>. We cannot see the wind, but we can see what it does—like flying kites and moving birds.</p>
+        </div>
+        <div class="visual-3d">
+            <div class="float-animation">🪁</div>
+            <p><b>Visualizing the Wind</b></p>
+            <p style="font-size: 0.8rem; color: #666;">Observe how the kite moves due to the unseen force.</p>
+            
+        </div>
+    </section>
+
+    <section class="card-3d">
+        <div class="text-content">
+            <span class="tag">CREATIVE WRITING</span>
+            <h2 style="color: #2e7d32;">✍️ How to Write an Essay</h2>
+            <p>An essay is like a <b>Burger</b>. It needs a top bun (Intro), the filling (Body), and a bottom bun (Conclusion)!</p>
+            
+            <h3>Topic: My Best Friend</h3>
+            <div class="essay-point"><b>1. Introduction:</b> Who is your friend? What is their name?</div>
+            <div class="essay-point"><b>2. Body:</b> What do you play together? Why do you like them?</div>
+            <div class="essay-point"><b>3. Conclusion:</b> How do you feel about your friendship?</div>
+        </div>
+        <div class="visual-3d">
+            <div class="float-animation">🍔</div>
+            <p><b>The Essay Burger Model</b></p>
+            <p style="font-size: 0.8rem; color: #666;">Think of each paragraph as a layer.</p>
+            
+        </div>
+    </section>
+
+    <section class="card-3d">
+        <div class="text-content">
+            <span class="tag">GRAMMAR QUICK-FIX</span>
+            <h2>🔤 Adjectives (Describing Words)</h2>
+            <p>Adjectives tell us more about a Noun. They add <b>color</b> to our writing!</p>
+            <ul>
+                <li>The <b>blue</b> sky.</li>
+                <li>A <b>brave</b> soldier.</li>
+                <li>The <b>sweet</b> mango.</li>
+            </ul>
+        </div>
+        <div class="visual-3d">
+            <div style="font-size: 3rem;">🌈</div>
+            <p><b>Adjectives = Colors</b></p>
+            
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Digital Learning Gujarat | Innovative Education for Class 4
+    </footer>
+</div>
+
+</body>
+</html>

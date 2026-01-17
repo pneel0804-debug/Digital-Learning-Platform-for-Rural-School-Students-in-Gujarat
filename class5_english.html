@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 5 English - Advanced 3D Learning</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Hind+Vadodara:wght@400;600&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.15);
+            --glass-heavy: rgba(255, 255, 255, 0.85);
+            --accent: #6c5ce7;
+            --secondary: #00cec9;
+            --text: #2d3436;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+            perspective: 1500px;
+            color: var(--text);
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        /* Modern 3D Header */
+        header {
+            background: var(--glass-heavy);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            margin-bottom: 60px;
+            transform: rotateX(10deg);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        h1 { font-size: 3rem; margin: 0; background: linear-gradient(to right, #6c5ce7, #0984e3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* 3D Content Sections */
+        .section-3d {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: var(--glass-heavy);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            border: 1px solid white;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) rotateY(10deg) rotateX(5deg);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .floating-element {
+            transform: translateZ(50px);
+            background: var(--accent);
+            color: white;
+            padding: 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        h2 { color: var(--accent); font-size: 1.8rem; }
+        
+        .grammar-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #dfe6e9;
+            border-radius: 8px;
+            margin: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .grammar-tag:hover { background: var(--secondary); color: white; transform: translateZ(20px); }
+
+        /* Interactive Poem Analyzer */
+        .poem-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 10px solid var(--secondary);
+            font-style: italic;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            transform: translateZ(30px);
+        }
+
+        .highlight { color: #d63031; font-weight: 700; border-bottom: 2px dashed #d63031; cursor: help; }
+
+        footer { text-align: center; color: white; padding: 50px; font-weight: 300; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📖 Class 5 English Advanced Hub</h1>
+        <p>Gujarat Government Digital Excellence | English Medium</p>
+    </header>
+
+    <div class="section-3d">
+        <div class="card">
+            <div class="floating-element">✨ Poetic Devices</div>
+            <h2>Rhyme & Rhythm</h2>
+            <div class="poem-box">
+                "Beneath his round umbrella,<br>
+                Oh, what a <span class="highlight" title="Joyful">joyful</span> sight,<br>
+                To see him fill the cones with heaps,<br>
+                Of cooling brown and <span class="highlight" title="Rhymes with Sight">white</span>."
+            </div>
+            <p><b>Analysis:</b> The rhyme scheme is <b>ABCB</b>. The words 'sight' and 'white' create a musical rhythm.</p>
+        </div>
+
+        <div class="card">
+            <div class="floating-element">🎨 Figures of Speech</div>
+            <h2>Simile & Alliteration</h2>
+            <p><b>Simile:</b> Comparison using 'as' or 'like'.</p>
+            <div class="grammar-tag">"As cool as a cucumber"</div>
+            <p><b>Alliteration:</b> Repetition of starting sounds.</p>
+            <div class="grammar-tag">"Pink and Peppermint"</div>
+        </div>
+    </div>
+
+    <div class="section-3d">
+        <div class="card" style="grid-column: span 2;">
+            <div class="floating-element">⚙️ Advanced Grammar</div>
+            <h2>Tense Masterclass</h2>
+            <p>Understanding how time works in English sentences.</p>
+            
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px; transform: translateZ(20px);">
+                <tr style="background: var(--accent); color: white;">
+                    <th style="padding: 15px; border-radius: 10px 0 0 0;">Tense</th>
+                    <th style="padding: 15px;">Structure</th>
+                    <th style="padding: 15px; border-radius: 0 10px 0 0;">Example</th>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border-bottom: 1px solid #ddd;"><b>Present Continuous</b></td>
+                    <td style="padding: 15px; border-bottom: 1px solid #ddd;">is/am/are + Verb(ing)</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #ddd;">The boy <i>is eating</i> ice cream.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border-bottom: 1px solid #ddd;"><b>Past Perfect</b></td>
+                    <td style="padding: 15px; border-bottom: 1px solid #ddd;">had + Past Participle</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #ddd;">He <i>had finished</i> his homework.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px;"><b>Future Simple</b></td>
+                    <td style="padding: 15px;">will + Base Verb</td>
+                    <td style="padding: 15px;">We <i>will visit</i> the garden.</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <div class="floating-element">🔍 Parts of Speech</div>
+            <h2>Abstract Nouns & Adverbs</h2>
+            <p><b>Abstract Nouns:</b> Feelings or ideas.</p>
+            <div class="grammar-tag">Happiness</div> <div class="grammar-tag">Bravery</div>
+            <p><b>Adverbs of Manner:</b> How an action is done.</p>
+            <div class="grammar-tag">Quickly</div> <div class="grammar-tag">Gracefully</div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Digital Learning Gujarat | Advanced English Curriculum
+    </footer>
+</div>
+
+<script>
+    // 3D Tilt Effect Script
+    const cards = document.querySelectorAll('.card');
+    
+    document.addEventListener('mousemove', (e) => {
+        let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+        let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+        
+        cards.forEach(card => {
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    });
+
+    // Reset position on mouse leave
+    document.addEventListener('mouseleave', () => {
+        cards.forEach(card => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+    });
+</script>
+
+</body>
+</html>

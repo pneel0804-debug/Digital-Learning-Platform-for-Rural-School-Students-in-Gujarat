@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Class 4 - English Quiz</title>
+    <style>
+        body { font-family: 'Verdana', sans-serif; background: #fff8e1; padding: 20px; }
+        #timer-container { position: fixed; top: 10px; right: 20px; background: #ff8f00; color: white; padding: 10px 20px; border-radius: 50px; font-weight: bold; font-size: 20px; z-index: 1000; }
+        .box { background: white; margin-bottom: 15px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background: #ff8f00; color: white; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .correct { background-color: #d4edda; border-left: 10px solid #28a745; }
+        .wrong { background-color: #f8d7da; border-left: 10px solid #dc3545; }
+        .feedback { font-weight: bold; margin-top: 8px; display: block; }
+        #error { color: #dc3545; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="timer-container">⏱️ Time Left: <span id="timer">180</span>s</div>
+
+    <h2>📘 Class 4 - English Quiz</h2>
+    <p id="error">⚠️ Please answer all questions before submitting!</p>
+    <div id="quiz"></div>
+    <button id="submit-btn" class="btn" onclick="checkQuiz()">Submit Quiz</button>
+    <h3 id="result"></h3>
+
+    <script>
+        const q = [
+            {q:"Which word is a Pronoun?", o:["Apple","He","Run","Beautiful"], a:1},
+            {q:"The plural of 'Child' is ___.", o:["Childs","Children","Childrens","Childes"], a:1},
+            {q:"Find the Adjective: 'The clever fox escaped.'", o:["Fox","Escaped","Clever","The"], a:2},
+            {q:"Opposite of 'Difficult' is?", o:["Hard","Easy","Simple","Light"], a:1},
+            {q:"I ___ playing football now.", o:["is","am","are","was"], a:1},
+            {q:"Identify the Noun: 'New Delhi is a big city.'", o:["New Delhi","Big","Is","Very"], a:0},
+            {q:"Which is the correct spelling?", o:["Recieve","Receive","Receve","Ricieve"], a:1},
+            {q:"A group of keys is called a ___.", o:["Pride","Pack","Bunch","Herd"], a:2},
+            {q:"She ___ her homework yesterday.", o:["do","does","did","done"], a:2},
+            {q:"Which word is an Adverb?", o:["Fastly","Slowly","Quick","Happy"], a:1}
+        ];
+
+        let timeLeft = 180;
+        const countdown = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').textContent = timeLeft;
+            if (timeLeft <= 0) { clearInterval(countdown); alert("Time's up!"); checkQuiz(true); }
+        }, 1000);
+
+        function load() {
+            let h = "";
+            q.forEach((e, i) => {
+                h += `<div class="box" id="b${i}"><b>${i+1}. ${e.q}</b><br><br>
+                ${e.o.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>`).join("")}
+                <span id="f${i}" class="feedback"></span></div>`;
+            });
+            document.getElementById('quiz').innerHTML = h;
+        }
+
+        function checkQuiz(auto = false) {
+            if(!auto) {
+                let complete = true;
+                for(let i=0; i<q.length; i++) { if(!document.querySelector(`input[name="q${i}"]:checked`)) { complete = false; break; } }
+                if(!complete) { document.getElementById('error').style.display="block"; return; }
+            }
+            clearInterval(countdown);
+            document.getElementById('error').style.display="none";
+            let score = 0;
+            q.forEach((e, i) => {
+                let sel = document.querySelector(`input[name="q${i}"]:checked`);
+                let block = document.getElementById(`b${i}`);
+                let feed = document.getElementById(`f${i}`);
+                if(sel && parseInt(sel.value) === e.a) { score++; block.className="box correct"; feed.innerText="Correct! ✅"; }
+                else { block.className="box wrong"; feed.innerText="Correct Answer: "+e.o[e.a]; }
+                document.getElementsByName(`q${i}`).forEach(opt => opt.disabled = true);
+            });
+            document.getElementById('result').innerText = "Score: " + score + "/10";
+        }
+        load();
+    </script>
+</body>
+</html>

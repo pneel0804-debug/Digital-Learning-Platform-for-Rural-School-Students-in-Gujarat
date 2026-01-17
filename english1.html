@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Class 1 - English Quiz</title>
+    <style>
+        body { font-family: 'Arial'; background: #fff3e0; padding: 20px; }
+        .box { background: white; margin-bottom: 15px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background: #ef6c00; color: white; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .correct { background-color: #d4edda; border-left: 10px solid #28a745; }
+        .wrong { background-color: #f8d7da; border-left: 10px solid #dc3545; }
+        .feedback { font-weight: bold; margin-top: 8px; display: block; }
+        #error { color: #dc3545; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+    <h2>📖 Class 1 - English Quiz</h2>
+    <p id="error">⚠️ All questions are mandatory!</p>
+    <div id="quiz"></div>
+    <button class="btn" onclick="checkQuiz()">Submit Answers</button>
+    <h3 id="result"></h3>
+    <body>
+
+    <div id="timer-container">
+        Time Left: <span id="timer">240</span>s
+    </div>
+
+    <script>
+        // Set the starting time in seconds
+        let timeLeft = 240;
+        const timerElement = document.getElementById('timer');
+
+        // Update the countdown every 1 second
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                alert("Time is up! Submitting your quiz.");
+                // You can add code here to auto-submit the form
+            }
+        }, 1000);
+    </script>
+
+</body>
+
+    <script>
+        const q = [
+            {q:"Which one is a Vowel?", o:["B","E","G","H"], a:1},
+            {q:"Opposite of 'Big' is?", o:["Tall","Short","Small","Heavy"], a:2},
+            {q:"A ___ (Which animal barks?)", o:["Cat","Cow","Dog","Lion"], a:2},
+            {q:"Which is the correct spelling?", o:["Appl","Apple","Aple","Appel"], a:1},
+            {q:"I ___ a student.", o:["is","am","are","be"], a:1},
+            {q:"Opposite of 'Happy' is?", o:["Sad","Angry","Joy","Fun"], a:0},
+            {q:"Which is a naming word (Noun)?", o:["Run","Eat","Rahul","Fast"], a:2},
+            {q:"The sky is ___.", o:["Green","Red","Blue","Yellow"], a:2},
+            {q:"Plural of 'Cat' is?", o:["Cats","Cates","Caties","Catss"], a:0},
+            {q:"Choose the rhyming word for 'Sun'.", o:["Bin","Run","Pen","Hot"], a:1}
+        ];
+        // Same logic as Maths script
+        function load() {
+            let h = "";
+            q.forEach((e, i) => {
+                h += `<div class="box" id="b${i}"><b>${i+1}. ${e.q}</b><br><br>
+                ${e.o.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>`).join("")}
+                <span id="f${i}" class="feedback"></span></div>`;
+            });
+            document.getElementById('quiz').innerHTML = h;
+        }
+        function checkQuiz() {
+            let score = 0; let complete = true;
+            for(let i=0; i<q.length; i++) { if(!document.querySelector(`input[name="q${i}"]:checked`)) { complete = false; break; } }
+            if(!complete) { document.getElementById('error').style.display="block"; return; }
+            document.getElementById('error').style.display="none";
+            q.forEach((e, i) => {
+                let sel = document.querySelector(`input[name="q${i}"]:checked`).value;
+                let block = document.getElementById(`b${i}`);
+                let feed = document.getElementById(`f${i}`);
+                if(parseInt(sel) === e.a) { score++; block.className = "box correct"; feed.innerText = "Correct! ✅"; }
+                else { block.className = "box wrong"; feed.innerText = "Wrong! Answer: " + e.o[e.a]; }
+            });
+            document.getElementById('result').innerText = "Total Score: " + score + "/10";
+        }
+        load();
+    </script>
+</body>
+</html>

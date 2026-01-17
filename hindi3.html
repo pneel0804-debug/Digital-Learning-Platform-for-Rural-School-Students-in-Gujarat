@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>कक्षा 3 - हिंदी प्रश्नोत्तरी</title>
+    <style>
+        body { font-family: 'Arial'; background: #fffde7; padding: 20px; }
+        .box { background: white; margin-bottom: 15px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background: #fbc02d; color: black; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .correct { background-color: #d4edda; border-left: 10px solid #28a745; }
+        .wrong { background-color: #f8d7da; border-left: 10px solid #dc3545; }
+        .feedback { font-weight: bold; margin-top: 8px; display: block; }
+        #error { color: #dc3545; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+    <h2>🇮🇳 कक्षा 3 - हिंदी प्रश्नोत्तरी</h2>
+    <p id="error">⚠️ सभी उत्तर देना अनिवार्य है!</p>
+    <div id="quiz"></div>
+    <button class="btn" onclick="checkQuiz()">सबमिट करें</button>
+    <h3 id="result"></h3>
+    <body>
+
+    <div id="timer-container">
+        Time Left: <span id="timer">180</span>s
+    </div>
+
+    <script>
+        // Set the starting time in seconds
+        let timeLeft = 180;
+        const timerElement = document.getElementById('timer');
+
+        // Update the countdown every 1 second
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                alert("Time is up! Submitting your quiz.");
+                // You can add code here to auto-submit the form
+            }
+        }, 1000);
+    </script>
+
+</body> 
+
+    <script>
+        const q = [
+            {q:"'पानी' का पर्यायवाची शब्द क्या है?", o:["अग्नि", "जल", "आकाश", "मिट्टी"], a:1},
+            {q:"'लड़का' का बहुवचन क्या होगा?", o:["लड़कों", "लड़के", "लड़की", "लड़कियों"], a:1},
+            {q:"संज्ञा के स्थान पर प्रयोग होने वाले शब्दों को क्या कहते हैं?", o:["क्रिया", "विशेषण", "सर्वनाम", "वचन"], a:2},
+            {q:"'रात' का विलोम शब्द क्या है?", o:["सुबह", "शाम", "दिन", "दोपहर"], a:2},
+            {q:"गाय क्या खाती है?", o:["मांस", "घास", "फल", "पनीर"], a:1},
+            {q:"हमारा राष्ट्रीय पक्षी कौन सा है?", o:["कोयल", "मोर", "तोता", "कबूतर"], a:1},
+            {q:"स्वतंत्रता दिवस कब मनाया जाता है?", o:["26 जनवरी", "15 अगस्त", "2 अक्टूबर", "14 नवंबर"], a:1},
+            {q:"तिरंगे झंडे में सबसे ऊपर कौन सा रंग होता है?", o:["हरा", "सफ़ेद", "केसरिया", "नीला"], a:2},
+            {q:"'आम' कैसा फल है?", o:["खट्टा", "मीठा", "कड़वा", "नमकीन"], a:1},
+            {q:"डॉक्टर क्या काम करते हैं?", o:["कपड़े सिलना", "इलाज करना", "घर बनाना", "गाड़ी चलाना"], a:1}
+        ];
+        function load() {
+            let h = "";
+            q.forEach((e, i) => {
+                h += `<div class="box" id="b${i}"><b>${i+1}. ${e.q}</b><br><br>
+                ${e.o.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>`).join("")}
+                <span id="f${i}" class="feedback"></span></div>`;
+            });
+            document.getElementById('quiz').innerHTML = h;
+        }
+        function checkQuiz() {
+            let score = 0; let complete = true;
+            for(let i=0; i<q.length; i++) { if(!document.querySelector(`input[name="q${i}"]:checked`)) { complete = false; break; } }
+            if(!complete) { document.getElementById('error').style.display="block"; return; }
+            document.getElementById('error').style.display="none";
+            q.forEach((e, i) => {
+                let sel = document.querySelector(`input[name="q${i}"]:checked`).value;
+                let block = document.getElementById(`b${i}`);
+                let feed = document.getElementById(`f${i}`);
+                if(parseInt(sel) === e.a) { score++; block.className = "box correct"; feed.innerText = "सही! ✅"; }
+                else { block.className = "box wrong"; feed.innerText = "गलत! सही उत्तर: " + e.o[e.a]; }
+                let opts = document.getElementsByName(`q${i}`);
+                opts.forEach(opt => opt.disabled = true);
+            });
+            document.getElementById('result').innerText = "कुल स्कोर: " + score + "/10";
+        }
+        load();
+    </script>
+</body>
+</html>

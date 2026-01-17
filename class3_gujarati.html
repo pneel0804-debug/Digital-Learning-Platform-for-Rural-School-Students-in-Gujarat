@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ધોરણ ૩ - કલશોર (ગુજરાતી) | 3D Digital Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind+Vadodara:wght@400;600;700&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.85);
+            --border: rgba(255, 255, 255, 0.4);
+            --primary: #d84315; /* Saffron/Orange Theme for Gujarati */
+            --accent: #2e7d32; /* Green Theme */
+            --shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Hind Vadodara', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff9c4 0%, #ffecb3 100%);
+            margin: 0;
+            padding: 20px;
+            perspective: 1500px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            border: 2px solid var(--border);
+            transform: translateZ(50px);
+        }
+
+        h1 { color: var(--primary); margin: 0; font-size: 2.5rem; text-shadow: 2px 2px 0px white; }
+        .sub-header { font-weight: 600; color: #5d4037; }
+
+        /* 3D Modern Card */
+        .lesson-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 35px;
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .lesson-card:hover {
+            transform: rotateY(5deg) rotateX(2deg);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .theory-content { transform: translateZ(40px); }
+
+        h2 { 
+            background: var(--primary); 
+            color: white; 
+            display: inline-block; 
+            padding: 8px 25px; 
+            border-radius: 15px;
+            font-size: 1.5rem;
+            box-shadow: 5px 5px 0px #bf360c;
+        }
+
+        .point-box {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-left: 8px solid var(--primary);
+            transition: 0.3s;
+        }
+
+        .point-box:hover {
+            transform: translateZ(60px) scale(1.05);
+            background: white;
+        }
+
+        /* 3D Interactive Diagram Container */
+        .visual-container {
+            position: relative;
+            background: white;
+            border-radius: 25px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateZ(80px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .interactive-emoji {
+            font-size: 8rem;
+            filter: drop-shadow(0 20px 20px rgba(0,0,0,0.2));
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Grammar Highlights */
+        .tag {
+            background: #e1f5fe;
+            color: #0288d1;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        footer { text-align: center; padding: 40px; font-weight: bold; color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .lesson-card { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📖 કલશોર (ગુજરાતી)</h1>
+        <p class="sub-header">Class 3 Digital Learning Module | જી.સી.ઇ.આર.ટી. ધોરણ ૩</p>
+    </header>
+
+    <section class="lesson-card">
+        <div class="theory-content">
+            <span class="tag">વ્યાકરણ (Grammar)</span>
+            <h2>૧. સ્વર અને તેની માત્રા</h2>
+            <div class="point-box">
+                <b>અ, આ, ઇ, ઈ, ઉ, ઊ...</b><br>
+                દરેક સ્વરની પોતાની એક માત્રા હોય છે જે અક્ષર સાથે જોડાય છે.
+            </div>
+            <div class="point-box">
+                <b>ઉદાહરણ:</b> ક + આ = <b>કા</b> (કાતર)<br>
+                મ + ઈ = <b>મી</b> (મીઠાઈ)
+            </div>
+        </div>
+        <div class="visual-container">
+            <div class="interactive-emoji">🔤</div>
+        </div>
+    </section>
+    
+
+    <section class="lesson-card">
+        <div class="theory-content">
+            <span class="tag">શબ્દભંડોળ (Vocabulary)</span>
+            <h2>૨. વિરોધી શબ્દો</h2>
+            <div class="point-box">
+                <b>દિવસ ↔ રાત</b> (Day ↔ Night)
+            </div>
+            <div class="point-box">
+                <b>મોટું ↔ નાનું</b> (Big ↔ Small)
+            </div>
+            <div class="point-box">
+                <b>ઠંડું ↔ ગરમ</b> (Cold ↔ Hot)
+            </div>
+        </div>
+        <div class="visual-container" style="background: linear-gradient(to bottom, #87CEEB 50%, #2C3E50 50%);">
+            <div class="interactive-emoji">☀️🌙</div>
+        </div>
+    </section>
+    
+
+    <section class="lesson-card">
+        <div class="theory-content">
+            <span class="tag">લેખન (Writing)</span>
+            <h2>૩. વાક્ય લેખન</h2>
+            <div class="point-box">
+                વાક્યના અંતે <b>પૂર્ણવિરામ (.)</b> મૂકવામાં આવે છે.
+            </div>
+            <div class="point-box">
+                પ્રશ્ન પૂછવા માટે <b>પ્રશ્નાર્થ ચિહ્ન (?)</b> વપરાય છે.
+            </div>
+        </div>
+        <div class="visual-container">
+            <div class="interactive-emoji">✍️</div>
+        </div>
+    </section>
+    
+
+    <footer>
+        © 2026 ગુજરાત શિક્ષણ વિભાગ | Digital Learning Gujarat
+    </footer>
+</div>
+
+</body>
+</html>

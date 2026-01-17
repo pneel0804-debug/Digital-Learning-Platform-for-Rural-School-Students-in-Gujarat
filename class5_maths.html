@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Maths Notes - Class 5 GSEB</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --bg: #f0f4f8;
+            --card-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            color: #1e293b;
+            perspective: 1000px;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            transform: translateZ(50px);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        /* 3D CARD EFFECT */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(2deg);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .topic-eng {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-style: italic;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .formula-box {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>ધોરણ ૫: ગણિત સ્માર્ટ નોટ્સ</h1>
+        <p style="color: #64748b;">Class 5 Mathematics Interactive Notes</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="card">
+            <span class="topic-eng">Chapter 1: The Fish Tale</span>
+            <h2>રાષ્ટ્રીય ફળ કેરી / સંખ્યા પરિચય</h2>
+            <div class="list-item"><span class="dot"></span> ૧ લાખ = 1,00,000 (5 શૂન્ય)</div>
+            <div class="list-item"><span class="dot"></span> ૧ કરોડ = 1,00,00,000 (7 શૂન્ય)</div>
+            <div class="formula-box">
+                ઝડપ = અંતર ÷ સમય <br>
+                Speed = Distance ÷ Time
+            </div>
+            <p>જો હોડી 1 કલાકમાં 4 કિમી જાય, તો 20 કિમી માટે 5 કલાક લાગે.</p>
+        </div>
+
+        <div class="card">
+            <span class="topic-eng">Chapter 2: Shapes and Angles</span>
+            <h2>આકાર અને ખૂણા</h2>
+            <div class="list-item"><span class="dot"></span> <b>કાટકોણ:</b> બરાબર 90° (L આકાર)</div>
+            <div class="list-item"><span class="dot"></span> <b>લઘુકોણ:</b> 90° થી નાનો ખૂણો</div>
+            <div class="list-item"><span class="dot"></span> <b>ગુરુકોણ:</b> 90° થી મોટો ખૂણો</div>
+            <p>ખૂણો માપવા માટે 'કોણમાપક' (Protractor) વપરાય છે.</p>
+            <div class="badge">Right / Acute / Obtuse</div>
+        </div>
+
+        <div class="card">
+            <span class="topic-eng">Chapter 4: Parts and Wholes</span>
+            <h2>ભાગ અને પૂર્ણ</h2>
+            <div class="list-item"><span class="dot"></span> ૧/૨ = અડધો ભાગ (Half)</div>
+            <div class="list-item"><span class="dot"></span> ૧/૪ = ચોથો ભાગ (Quarter)</div>
+            <div class="list-item"><span class="dot"></span> ૩/૪ = પોણો ભાગ (Three-fourth)</div>
+            <div class="formula-box">
+                કિંમત = ભાવ × વજન
+            </div>
+            <p>રૂ. 60 ના 1/4 ભાગ એટલે રૂ. 15 થાય.</p>
+        </div>
+
+        <div class="card">
+            <span class="topic-eng">Chapter 3: How many Squares?</span>
+            <h2>પરિમિતિ અને ક્ષેત્રફળ</h2>
+            <div class="formula-box">
+                ચોરસની પરિમિતિ = 4 × લંબાઈ
+            </div>
+            <div class="formula-box" style="border-left-color: #10b981;">
+                લંબચોરસનું ક્ષેત્રફળ = લંબાઈ × પહોળાઈ
+            </div>
+            <div class="list-item"><span class="dot"></span> પરિમિતિ એટલે બધી બાજુનો સરવાળો.</div>
+            <div class="list-item"><span class="dot"></span> ક્ષેત્રફળ એટલે આકારે રોકેલી જગ્યા.</div>
+        </div>
+
+        <div class="card">
+            <span class="topic-eng">Chapter 7: Can you see the Pattern?</span>
+            <h2>પેટર્ન અને ચિત્રો</h2>
+            <div class="list-item"><span class="dot"></span> 1/4 ફેરવવું = 90° વળાંક</div>
+            <div class="list-item"><span class="dot"></span> 1/2 ફેરવવું = 180° વળાંક (ઉલટું)</div>
+            <p>ઘડિયાળના કાંટા પણ અલગ અલગ પેટર્ન બનાવે છે.</p>
+            <div class="badge">Rotation & Patterns</div>
+        </div>
+
+        <div class="card">
+            <span class="topic-eng">Chapter 8: Mapping Your Way</span>
+            <h2>નકશા આલેખન</h2>
+            <div class="list-item"><span class="dot"></span> પ્રમાણમાપ (Scale) સમજવું.</div>
+            <div class="list-item"><span class="dot"></span> 1 cm = 1 km (નકશા પર)</div>
+            <p>નકશામાં ઉત્તર દિશા હમેશા ઉપરની તરફ હોય છે.</p>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; margin-top: 40px; color: #64748b; font-size: 0.9rem;">
+        &copy; 2026 Digital Learning GSEB | Class 5 Maths Notes
+    </footer>
+
+    <script>
+        // Simple 3D Tilt Effect logic can be added here if needed, 
+        // but the CSS hover transition provides a smooth 3D experience.
+    </script>
+</body>
+</html>

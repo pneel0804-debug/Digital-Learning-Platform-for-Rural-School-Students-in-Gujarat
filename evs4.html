@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 4 - Science Quiz (Bilingual)</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #f1f8e9; padding: 20px; color: #333; }
+        .container { max-width: 800px; margin: auto; }
+        
+        /* Sticky Timer Styling */
+        #timer-container { 
+            position: fixed; 
+            top: 10px; 
+            right: 20px; 
+            background: #2e7d32; 
+            color: white; 
+            padding: 10px 20px; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            font-size: 22px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+            z-index: 1000; 
+        }
+
+        /* Question Box Styling */
+        .box { background: white; margin-bottom: 20px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-left: 6px solid #2e7d32; }
+        
+        .q-eng { font-size: 18px; font-weight: bold; display: block; }
+        .q-guj { color: #555; font-style: italic; display: block; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+
+        .option-item { display: block; margin-bottom: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: 0.2s; }
+        .option-item:hover { background: #e8f5e9; }
+        
+        /* Button & Feedback */
+        .btn { background: #2e7d32; color: white; padding: 15px 30px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 18px; width: 100%; }
+        .btn:hover { background: #1b5e20; }
+        
+        .correct { background-color: #d4edda !important; border-left: 10px solid #28a745 !important; }
+        .wrong { background-color: #f8d7da !important; border-left: 10px solid #dc3545 !important; }
+        .feedback { font-weight: bold; margin-top: 10px; display: block; }
+
+        #result { text-align: center; margin-top: 20px; font-size: 26px; color: #1b5e20; background: white; padding: 20px; border-radius: 12px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="timer-container">⏱️ <span id="timer">03:00</span></div>
+
+    <h2>🌿 Class 4 - Science Quiz / વિજ્ઞાન ક્વિઝ</h2>
+    <div id="quiz"></div>
+    
+    <button id="submit-btn" class="btn" onclick="checkQuiz()">Submit Quiz / ક્વિઝ સબમિટ કરો</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    // 1. Bilingual Question Bank for Class 4
+    const q = [
+        {
+            q: "The green pigment in leaves is called ___.", 
+            gq: "પાંદડામાં રહેલા લીલા રંજકદ્રવ્યને ___ કહેવાય છે.", 
+            o: ["Chlorine (ક્લોરિન)", "Chlorophyll (હરિતદ્રવ્ય)", "Calcium (કેલ્શિયમ)", "Carbon (કાર્બન)"], 
+            a: 1
+        },
+        {
+            q: "Which part of the digestive system absorbs water?", 
+            gq: "પાચનતંત્રનો કયો ભાગ પાણીનું શોષણ કરે છે?", 
+            o: ["Stomach (જઠર)", "Small Intestine (નાનું આંતરડું)", "Large Intestine (મોટું આંતરડું)", "Mouth (મોં)"], 
+            a: 2
+        },
+        {
+            q: "Which of these is a 'Solvent'?", 
+            gq: "આમાંથી કયું 'દ્રાવક' (Solvent) છે?", 
+            o: ["Salt (મીઠું)", "Sugar (ખાંડ)", "Water (પાણી)", "Sand (રેતી)"], 
+            a: 2
+        },
+        {
+            q: "Animals that eat both plants and meat are called ___.", 
+            gq: "જે પ્રાણીઓ વનસ્પતિ અને માંસ બંને ખાય છે તેને ___ કહેવાય છે.", 
+            o: ["Herbivores (તૃણાહારી)", "Carnivores (માંસાહારી)", "Omnivores (મિશ્રાહારી)", "Parasites (પરોપજીવી)"], 
+            a: 2
+        },
+        {
+            q: "What is the solid state of water?", 
+            gq: "પાણીનું ઘન સ્વરૂપ કયું છે?", 
+            o: ["Steam (વરાળ)", "Rain (વરસાદ)", "Ice (બરફ)", "Cloud (વાદળ)"], 
+            a: 2
+        },
+        {
+            q: "Which organ pumps blood to the whole body?", 
+            gq: "કયું અંગ આખા શરીરમાં લોહી પંપ કરે છે?", 
+            o: ["Lungs (ફેફસાં)", "Brain (મગજ)", "Heart (હૃદય)", "Kidney (કિડની)"], 
+            a: 2
+        },
+        {
+            q: "Plants give out ___ during photosynthesis.", 
+            gq: "પ્રકાશસંશ્લેષણ દરમિયાન વનસ્પતિ ___ બહાર આપે છે.", 
+            o: ["Nitrogen (નાઈટ્રોજન)", "Oxygen (ઓક્સિજન)", "Carbon Dioxide (કાર્બન ડાયોક્સાઈડ)", "Helium (હિલિયમ)"], 
+            a: 1
+        },
+        {
+            q: "Force that pulls everything toward the Earth is ___.", 
+            gq: "બધી વસ્તુઓને પૃથ્વી તરફ ખેંચતા બળને ___ કહેવાય છે.", 
+            o: ["Friction (ઘર્ષણ)", "Gravity (ગુરુત્વાકર્ષણ)", "Magnetic (ચુંબકીય)", "Elastic (સ્થિતિસ્થાપક)"], 
+            a: 1
+        },
+        {
+            q: "Which gas is most abundant in the air?", 
+            gq: "હવામાં કયો વાયુ સૌથી વધુ પ્રમાણમાં હોય છે?", 
+            o: ["Oxygen (ઓક્સિજન)", "Carbon Dioxide (કાર્બન ડાયોક્સાઈડ)", "Nitrogen (નાઈટ્રોજન)", "Argon (આર્ગોન)"], 
+            a: 2
+        },
+        {
+            q: "Teeth used for tearing food are called ___.", 
+            gq: "ખોરાકને ચીરવા માટે વપરાતા દાંતને ___ કહેવાય છે.", 
+            o: ["Molars (દાઢ)", "Incisors (છેદક દાંત)", "Canines (રાક્ષસી દાંત)", "Premolars (અગ્રદાઢ)"], 
+            a: 2
+        }
+    ];
+
+    // 2. Timer Logic (MM:SS Format)
+    let timeLeft = 180;
+    const timerElement = document.getElementById('timer');
+
+    const countdown = setInterval(() => {
+        timeLeft--;
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        timerElement.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            checkQuiz(true); 
+        }
+    }, 1000);
+
+    // 3. Load Quiz Questions
+    function load() {
+        let h = "";
+        q.forEach((e, i) => {
+            h += `<div class="box" id="b${i}">
+                    <span class="q-eng">${i+1}. ${e.q}</span>
+                    <span class="q-guj">${e.gq}</span>
+                    ${e.o.map((opt, j) => `
+                        <label class="option-item">
+                            <input type="radio" name="q${i}" value="${j}"> ${opt}
+                        </label>`).join("")}
+                    <span id="f${i}" class="feedback"></span>
+                  </div>`;
+        });
+        document.getElementById('quiz').innerHTML = h;
+    }
+
+    // 4. Scoring Logic
+    function checkQuiz(auto = false) {
+        clearInterval(countdown);
+        let score = 0;
+        
+        q.forEach((e, i) => {
+            let sel = document.querySelector(`input[name="q${i}"]:checked`);
+            let block = document.getElementById(`b${i}`);
+            let feed = document.getElementById(`f${i}`);
+            
+            if(sel && parseInt(sel.value) === e.a) {
+                score++; 
+                block.className = "box correct"; 
+                feed.innerHTML = "Correct! ✅ / સાચું!";
+            } else {
+                block.className = "box wrong"; 
+                feed.innerHTML = "Correct Answer: " + e.o[e.a] + " (સાચો જવાબ)";
+            }
+            // Disable options after submission
+            document.getElementsByName(`q${i}`).forEach(opt => opt.disabled = true);
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `Final Score / કુલ સ્કોર: ${score}/10 <br> 
+        <button class="btn" onclick="location.reload()" style="width:auto; margin-top:15px; padding:10px 20px;">Try Again / ફરીથી પ્રયત્ન કરો</button>`;
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+        
+        if(auto) alert("Time is up! Quiz submitted automatically.");
+    }
+
+    load();
+</script>
+
+</body>
+</html>

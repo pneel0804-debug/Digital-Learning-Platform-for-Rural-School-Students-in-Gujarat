@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 4 EVS - 3D Digital Learning Hub</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind+Vadodara:wght@400;600&display=swap');
+
+        :root {
+            --nature: #2e7d32;
+            --travel: #1565c0;
+            --heritage: #8d6e63;
+            --bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', 'Hind Vadodara', sans-serif;
+            background: #eef2f3;
+            margin: 0;
+            padding: 20px;
+            perspective: 1500px;
+        }
+
+        .container { max-width: 1200px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-bottom: 8px solid var(--nature);
+        }
+
+        h1 { margin: 0; color: #333; font-size: 2.2rem; }
+        .subtitle { color: #666; font-weight: 600; }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* 3D Card Base */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: rotateY(-10deg) rotateX(5deg) scale(1.02);
+            box-shadow: 20px 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        /* Category Colors */
+        .nature-bg { background: var(--nature); }
+        .travel-bg { background: var(--travel); }
+        .heritage-bg { background: var(--heritage); }
+
+        h2 { margin: 10px 0; font-size: 1.5rem; color: #2c3e50; }
+        .guj-text { display: block; color: #546e7a; font-size: 0.95rem; margin-bottom: 15px; }
+
+        /* 3D Asset Window */
+        .visual-3d-box {
+            height: 200px;
+            background: #f1f8e9;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            transform: translateZ(50px); /* Makes content pop out */
+            box-shadow: inset 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .point {
+            background: white;
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 12px;
+            border-left: 5px solid #ccc;
+            transform: translateZ(20px);
+        }
+
+        /* Interactive Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: #777;
+        }
+
+        /* Floating label inside 3D box */
+        .floating-label {
+            position: absolute;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            bottom: 10px;
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🌍 Class 4: Environmental Studies</h1>
+        <p class="subtitle">Gujarat State Board - 3D Learning Module</p>
+    </header>
+
+    <div class="grid">
+        
+        <div class="card">
+            <span class="badge nature-bg">Nature & Conservation</span>
+            <h2>The Story of Amrita</h2>
+            <span class="guj-text">અમૃતાની વાર્તા (વૃક્ષ બચાવો)</span>
+            <div class="visual-3d-box" style="background: #e8f5e9;">
+                🌳
+                <div class="floating-label">Khejadi Tree</div>
+            </div>
+            <div class="point" style="border-color: #4caf50;">
+                <b>Lesson:</b> Trees give us life. Save them like Amrita!
+                <br><i>વૃક્ષો આપણને જીવન આપે છે.</i>
+            </div>
+            <div class="point" style="border-color: #81c784;">
+                <b>Valley of Flowers:</b> Beautiful flowers in Uttarakhand.
+                <br><i>ઉત્તરાખંડની ફૂલોની ખીણ.</i>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge nature-bg">Environment</span>
+            <h2>A River's Tale</h2>
+            <span class="guj-text">નદીની સફર (જળ પ્રદૂષણ)</span>
+            <div class="visual-3d-box" style="background: #e1f5fe;">
+                💧
+                <div class="floating-label">Clean vs Dirty Water</div>
+            </div>
+            <div class="point" style="border-color: #03a9f4;">
+                <b>Warning:</b> Chemicals and waste make rivers dirty.
+                <br><i>કેમિકલ અને કચરો નદીને ગંદી કરે છે.</i>
+            </div>
+            <div class="point" style="border-color: #4fc3f7;">
+                <b>Action:</b> Do not throw plastic in rivers.
+                <br><i>નદીમાં પ્લાસ્ટિક નાખશો નહીં.</i>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge travel-bg">Work & Life</span>
+            <h2>Basva’s Farm</h2>
+            <span class="guj-text">બસવાનું ખેતર (ખેતી)</span>
+            <div class="visual-3d-box" style="background: #fff3e0;">
+                🚜
+                <div class="floating-label">Onion Farming</div>
+            </div>
+            <div class="point" style="border-color: #ff9800;">
+                <b>Farming:</b> Digging, sowing, and harvesting.
+                <br><i>ખોદકામ, વાવણી અને લણણી.</i>
+            </div>
+            <div class="point" style="border-color: #ffb74d;">
+                <b>Tools:</b> Khunti (digging tool) and Illige.
+                <br><i>ખેતીના ઓજારો.</i>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge travel-bg">Insects & Income</span>
+            <h2>Anita & Honeybees</h2>
+            <span class="guj-text">અનીતા અને મધમાખીઓ</span>
+            <div class="visual-3d-box" style="background: #fffde7;">
+                🐝
+                <div class="floating-label">Bee-Keeping</div>
+            </div>
+            <div class="point" style="border-color: #fbc02d;">
+                <b>Beekeeping:</b> Bees lay eggs from Oct to Dec.
+                <br><i>મધમાખી ઉછેરનો સમય: ઓક્ટોબર થી ડિસેમ્બર.</i>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge heritage-bg">Culture</span>
+            <h2>Pochampalli Weaving</h2>
+            <span class="guj-text">પોચમપલ્લી (વણાટકામ)</span>
+            <div class="visual-3d-box" style="background: #efebe9;">
+                🧵
+                <div class="floating-label">Traditional Loom</div>
+            </div>
+            <div class="point" style="border-color: #a1887f;">
+                <b>Craft:</b> Beautiful sarees made with silk threads.
+                <br><i>રેશમી દોરાથી બનતી સુંદર સાડીઓ.</i>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge heritage-bg">Awareness</span>
+            <h2>Chuskit Goes to School</h2>
+            <span class="guj-text">ચુસ્કીટ શાળાએ જાય છે</span>
+            <div class="visual-3d-box" style="background: #f3e5f5;">
+                ♿
+                <div class="floating-label">Ladakh School</div>
+            </div>
+            <div class="point" style="border-color: #9c27b0;">
+                <b>Inclusion:</b> Helping friends with disabilities.
+                <br><i>દિવ્યાંગ મિત્રોને મદદ કરવી.</i>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 Digital Gujarat Learning | Designed for Class 4 EVS Students
+    </footer>
+</div>
+
+</body>
+</html>

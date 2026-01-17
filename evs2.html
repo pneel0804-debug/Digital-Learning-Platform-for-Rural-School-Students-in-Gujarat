@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVS Quiz - English & Gujarati</title>
+    <style>
+        :root {
+            --primary: #1976d2;
+            --success: #28a745;
+            --danger: #dc3545;
+            --bg: #f1f8e9; /* Light green background for EVS/Nature theme */
+        }
+
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg); 
+            padding: 15px; 
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container { max-width: 700px; width: 100%; }
+
+        h2 { text-align: center; color: #2e7d32; margin-bottom: 10px; }
+
+        #timer-container {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 2px solid var(--danger);
+        }
+
+        #timer {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--danger);
+            display: block;
+        }
+
+        .timer-label { font-size: 14px; color: #666; }
+
+        .box { 
+            background: white; 
+            margin-bottom: 20px; 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+            border-left: 5px solid #4caf50;
+        }
+
+        .question-text { font-size: 18px; font-weight: bold; margin-bottom: 5px; display: block; }
+        .gujarati-text { color: #555; font-style: italic; display: block; margin-bottom: 15px; font-size: 16px; }
+
+        .option-label {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            background: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #eee;
+        }
+
+        .option-label:hover { background: #f1f1f1; border-color: #ccc; }
+        input[type="radio"] { margin-right: 10px; transform: scale(1.3); }
+
+        .correct { background-color: #d4edda !important; border-left: 10px solid var(--success); }
+        .wrong { background-color: #f8d7da !important; border-left: 10px solid var(--danger); }
+        .feedback { font-weight: bold; margin-top: 10px; display: block; }
+
+        .btn { 
+            background: #2e7d32; 
+            color: white; 
+            padding: 15px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 18px; 
+            width: 100%; 
+            margin-top: 10px;
+        }
+
+        #error { color: var(--danger); text-align: center; font-weight: bold; display: none; margin-bottom: 10px; }
+        #result { text-align: center; font-size: 24px; margin-top: 20px; padding: 20px; background: white; border-radius: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌿 EVS Quiz class 2/ પર્યાવરણ ક્વિઝ</h2>
+
+    <div id="timer-container">
+        <span class="timer-label">TIME LEFT / બાકી સમય</span>
+        <span id="timer">04:00</span>
+    </div>
+
+    <div id="error">⚠️ Please answer all questions! / બધા પ્રશ્નોના જવાબ આપો!</div>
+    
+    <div id="quiz"></div>
+
+    <button id="submit-btn" class="btn" onclick="checkQuiz()">Submit Quiz / ક્વિઝ સબમિટ કરો</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    // 1. EVS Question Bank (Bilingual)
+    const q = [
+        {
+            q: "Which part of our body helps us to see?", 
+            gq: "શરીરનો કયો ભાગ આપણને જોવામાં મદદ કરે છે?", 
+            o: ["Ears", "Eyes", "Nose", "Hands"], 
+            go: ["કાન", "આંખ", "નાક", "હાથ"], 
+            a: 1
+        },
+        {
+            q: "Which animal gives us milk?", 
+            gq: "કયું પ્રાણી આપણને દૂધ આપે છે?", 
+            o: ["Dog", "Cat", "Cow", "Lion"], 
+            go: ["કૂતરો", "બિલાડી", "ગાય", "સિંહ"], 
+            a: 2
+        },
+        {
+            q: "What is the color of leaves?", 
+            gq: "પાંદડાનો રંગ કેવો હોય છે?", 
+            o: ["Red", "Blue", "Green", "Yellow"], 
+            go: ["લાલ", "વાદળી", "લીલો", "પીળો"], 
+            a: 2
+        },
+        {
+            q: "Which bird has a beautiful colorful tail?", 
+            gq: "કયા પક્ષીને સુંદર રંગબેરંગી પૂંછડી હોય છે?", 
+            o: ["Crow", "Peacock", "Sparrow", "Duck"], 
+            go: ["કાગડો", "મોર", "ચકલી", "બતક"], 
+            a: 1
+        },
+        {
+            q: "We taste food with our _______.", 
+            gq: "આપણે ખોરાકનો સ્વાદ _______ થી ચાખીએ છીએ.", 
+            o: ["Tongue", "Skin", "Teeth", "Eyes"], 
+            go: ["જીભ", "ચામડી", "દાંત", "આંખ"], 
+            a: 0
+        },
+        {
+            q: "The sun rises in the _______.", 
+            gq: "સૂર્ય કઈ દિશામાં ઉગે છે?", 
+            o: ["West", "North", "South", "East"], 
+            go: ["પશ્ચિમ", "ઉત્તર", "દક્ષિણ", "પૂર્વ"], 
+            a: 3
+        },
+        {
+            q: "Which of these is a fruit?", 
+            gq: "આમાંથી કયું ફળ છે?", 
+            o: ["Potato", "Apple", "Carrot", "Onion"], 
+            go: ["બટાકા", "સફરજન", "ગાજર", "ડુંગળી"], 
+            a: 1
+        },
+        {
+            q: "A fish lives in _______.", 
+            gq: "માછલી ક્યાં રહે છે?", 
+            o: ["Sky", "Tree", "Water", "House"], 
+            go: ["આકાશમાં", "ઝાડ પર", "પાણીમાં", "ઘરમાં"], 
+            a: 2
+        },
+        {
+            q: "How many sense organs do we have?", 
+            gq: "આપણી પાસે કેટલી જ્ઞાનેન્દ્રિયો છે?", 
+            o: ["Two", "Three", "Five", "Ten"], 
+            go: ["બે", "ત્રણ", "પાંચ", "દસ"], 
+            a: 2
+        },
+        {
+            q: "Which animal is called the King of Jungle?", 
+            gq: "કયા પ્રાણીને જંગલનો રાજા કહેવામાં આવે છે?", 
+            o: ["Tiger", "Elephant", "Lion", "Giraffe"], 
+            go: ["વાઘ", "હાથી", "સિંહ", "જિરાફ"], 
+            a: 2
+        }
+    ];
+
+    let timeLeft = 240;
+    const timerElement = document.getElementById('timer');
+
+    const countdown = setInterval(() => {
+        timeLeft--;
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        timerElement.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            checkQuiz();
+        }
+    }, 1000);
+
+    function load() {
+        let h = "";
+        q.forEach((e, i) => {
+            h += `
+            <div class="box" id="b${i}">
+                <span class="question-text">${i+1}. ${e.q}</span>
+                <span class="gujarati-text">${e.gq}</span>
+                ${e.o.map((opt, j) => `
+                    <label class="option-label">
+                        <input type="radio" name="q${i}" value="${j}"> ${opt} (${e.go[j]})
+                    </label>
+                `).join("")}
+                <span id="f${i}" class="feedback"></span>
+            </div>`;
+        });
+        document.getElementById('quiz').innerHTML = h;
+    }
+
+    function checkQuiz() {
+        let score = 0;
+        let answeredCount = 0;
+
+        for(let i=0; i<q.length; i++) {
+            if(document.querySelector(`input[name="q${i}"]:checked`)) answeredCount++;
+        }
+
+        if(answeredCount < q.length && timeLeft > 0) {
+            document.getElementById('error').style.display = "block";
+            window.scrollTo(0,0);
+            return;
+        }
+
+        document.getElementById('error').style.display = "none";
+        clearInterval(countdown);
+        document.getElementById('submit-btn').style.display = "none";
+
+        q.forEach((e, i) => {
+            let selected = document.querySelector(`input[name="q${i}"]:checked`);
+            let userAns = selected ? parseInt(selected.value) : -1;
+            let block = document.getElementById(`b${i}`);
+            let feed = document.getElementById(`f${i}`);
+
+            if(userAns === e.a) {
+                score++;
+                block.className = "box correct";
+                feed.innerHTML = "Correct! ✅ / સાચું!";
+                feed.style.color = "var(--success)";
+            } else {
+                block.className = "box wrong";
+                feed.innerHTML = `Wrong! ❌ Correct Answer: ${e.o[e.a]} (${e.go[e.a]})`;
+                feed.style.color = "var(--danger)";
+            }
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `
+            <strong>Quiz Finished! / ક્વિઝ પૂર્ણ!</strong><br>
+            Score: ${score} / ${q.length}<br>
+            <button class="btn" onclick="location.reload()" style="width:auto; padding:10px 20px;">Try Again / ફરીથી પ્રયત્ન કરો</button>
+        `;
+        resultDiv.scrollIntoView();
+    }
+
+    load();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 1 Maths - 3D Interactive Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind+Vadodara:wght@400;600&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.85);
+            --math-blue: #0288d1;
+            --math-orange: #f57c00;
+            --math-purple: #7b1fa2;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', 'Hind Vadodara', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #f1f8e9 100%);
+            margin: 0;
+            padding: 20px;
+            perspective: 1200px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            border-bottom: 8px solid var(--math-blue);
+            transform: translateZ(30px);
+        }
+
+        /* 3D Lesson Cards */
+        .lesson-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 35px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.5s ease;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .lesson-card:hover {
+            transform: rotateX(2deg) rotateY(-2deg) translateZ(10px);
+        }
+
+        .theory { flex: 1.2; min-width: 300px; transform: translateZ(20px); }
+
+        /* 3D Visual Box */
+        .visual-box {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+            transform: translateZ(50px);
+            text-align: center;
+        }
+
+        .shape-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .shape-3d {
+            padding: 15px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .shape-3d:hover { transform: scale(1.1) translateZ(30px); }
+
+        h2 { color: var(--math-blue); margin-top: 0; }
+        .guj-text { display: block; color: #555; font-size: 0.95rem; margin-top: 5px; }
+
+        .point {
+            background: rgba(255,255,255,0.5);
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border-left: 5px solid var(--math-blue);
+        }
+
+        /* Number Grid */
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .num-box {
+            background: var(--math-blue);
+            color: white;
+            font-size: 12px;
+            padding: 5px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        /* Math Buttons */
+        .math-op {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--math-orange);
+            margin: 0 10px;
+        }
+
+        footer { text-align: center; padding: 30px; color: #777; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🔢 Class 1: Fun Maths Hub</h1>
+        <p>Gujarat Government Digital Learning | ગણિત ગમ્મત</p>
+    </header>
+
+    <section class="lesson-card">
+        <div class="theory">
+            <h2>🔺 Shapes & Space / આકારો</h2>
+            <div class="point">
+                <b>Circle:</b> Round like a ball.<br>
+                <span class="guj-text">વર્તુળ: દડા જેવું ગોળ.</span>
+            </div>
+            <div class="point">
+                <b>Triangle:</b> Has 3 corners.<br>
+                <span class="guj-text">ત્રિકોણ: તેને ૩ ખૂણા હોય છે.</span>
+            </div>
+            <div class="point">
+                <b>Square:</b> 4 equal sides.<br>
+                <span class="guj-text">ચોરસ: તેની ૪ બાજુઓ સમાન હોય છે.</span>
+            </div>
+        </div>
+        <div class="visual-box">
+            <div class="shape-container">
+                <div class="shape-3d" style="color:#e91e63">🔴<br>Circle</div>
+                <div class="shape-3d" style="color:#ff9800">🔺<br>Triangle</div>
+                <div class="shape-3d" style="color:#4caf50">🟩<br>Square</div>
+                <div class="shape-3d" style="color:#2196f3">📦<br>Cube</div>
+            </div>
+            
+            <p><b>Explore Shapes</b></p>
+        </div>
+    </section>
+
+    <section class="lesson-card">
+        <div class="theory">
+            <h2>🔢 Numbers 1-50 / સંખ્યા જ્ઞાન</h2>
+            <div class="point">
+                <b>Sequence:</b> 1, 2, 3... up to 50.<br>
+                <span class="guj-text">ક્રમ: ૧ થી ૫૦ સુધીની સંખ્યા.</span>
+            </div>
+            <div class="num-grid" id="numberGrid">
+                </div>
+        </div>
+        <div class="visual-box">
+            <div style="font-size: 4rem;">🎲</div>
+            
+            <p><b>Count the Dots!</b></p>
+        </div>
+    </section>
+
+    <section class="lesson-card">
+        <div class="theory">
+            <h2>➕ Basic Operations / સરવાળા-બાદબાકી</h2>
+            <div class="point">
+                <b>Addition (+):</b> Putting together.<br>
+                <span class="guj-text">સરવાળો: ભેગું કરવું.</span>
+            </div>
+            <div class="point">
+                <b>Subtraction (-):</b> Taking away.<br>
+                <span class="guj-text">બાદબાકી: ઓછું કરવું.</span>
+            </div>
+            <div style="margin-top:20px; font-size: 1.5rem; text-align: center;">
+                🍎 + 🍎 = <span style="color:var(--math-orange)">2</span>
+            </div>
+        </div>
+        <div class="visual-box">
+             <div style="font-size: 1.2rem;">
+                2 <span class="math-op">+</span> 3 = 5
+             </div>
+             
+             <hr style="width:80%; margin:15px 0;">
+             <div style="font-size: 1.2rem;">
+                5 <span class="math-op">-</span> 1 = 4
+             </div>
+             
+        </div>
+    </section>
+
+    <section class="lesson-card">
+        <div class="theory">
+            <h2>⏰ Time & Measurement / સમય અને માપન</h2>
+            <div class="point">
+                <b>Morning:</b> Sun rises.<br>
+                <span class="guj-text">સવાર: સૂર્ય ઉગે છે.</span>
+            </div>
+            <div class="point">
+                <b>Night:</b> Stars appear.<br>
+                <span class="guj-text">રાત: આકાશમાં તારા દેખાય છે.</span>
+            </div>
+            <div class="point">
+                <b>Length:</b> Long vs Short.<br>
+                <span class="guj-text">લંબાઈ: લાંબું અને ટૂંકું.</span>
+            </div>
+        </div>
+        <div class="visual-box">
+            <div style="font-size: 3rem;">🕒</div>
+            
+            <p><b>Daily Schedule</b></p>
+            <div style="margin-top:10px;">
+                📏 <span style="font-size: 0.8rem;">Longer | Shorter</span>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Digital Learning Gujarat | ધોરણ ૧ - ગણિત
+    </footer>
+</div>
+
+<script>
+    // Generate Numbers 1 to 50
+    const grid = document.getElementById('numberGrid');
+    for(let i=1; i<=50; i++) {
+        const div = document.createElement('div');
+        div.className = 'num-box';
+        div.innerText = i;
+        grid.appendChild(div);
+    }
+</script>
+
+</body>
+</html>

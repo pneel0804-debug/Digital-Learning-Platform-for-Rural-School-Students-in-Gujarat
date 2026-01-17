@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Classes - Digital Learning Gujarat</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+        margin: 0;
+        padding: 20px;
+        font-family: 'Poppins', sans-serif;
+        /* Beautiful Educational Background with Green Overlay */
+        background: linear-gradient(rgba(232, 245, 233, 0.85), rgba(200, 230, 201, 0.9)), 
+                    url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    /* 3D BACK BUTTON */
+    .btn-3d {
+        display: inline-block;
+        text-decoration: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        background-color: #2e7d32;
+        border: none;
+        border-radius: 8px;
+        box-shadow: 0 5px #1b5e20; /* The "3D" depth shadow */
+        transition: all 0.1s;
+        margin-bottom: 20px;
+        cursor: pointer;
+    }
+
+    .btn-3d:hover {
+        background-color: #388e3c;
+    }
+
+    .btn-3d:active {
+        box-shadow: 0 2px #1b5e20; /* Depth shrinks when clicked */
+        transform: translateY(3px); /* Button moves down when clicked */
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+        max-width: 600px;
+        margin: 20px auto;
+    }
+
+    /* THE MAIN OUTER FOLDER */
+    .main-folder {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        overflow: hidden;
+        border: 2px solid #1b5e20;
+    }
+
+    .main-summary {
+        padding: 20px;
+        background: #1b5e20;
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+    }
+
+    .main-summary::before {
+        content: '📂';
+        margin-right: 15px;
+        font-size: 1.5rem;
+    }
+
+    /* SUB-FOLDERS (CLASSES) */
+    .class-folder {
+        margin: 15px;
+        border: 1px solid #c8e6c9;
+        border-radius: 10px;
+        background: white;
+    }
+
+    .class-summary {
+        padding: 15px;
+        background: #f1f8e9;
+        color: #1b5e20;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .class-summary:hover {
+        background: #dcedc8;
+    }
+
+    .class-summary::before {
+        content: '📁 ';
+    }
+
+    /* SUBJECT LINKS */
+    .subjects {
+        padding: 15px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 10px;
+        background: white;
+        border-radius: 0 0 10px 10px;
+    }
+
+    .subjects a {
+        text-align: center;
+        padding: 10px;
+        background: #e8f5e9;
+        color: #1b5e20;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid #c8e6c9;
+        transition: all 0.3s;
+    }
+
+    .subjects a:hover {
+        background: #2e7d32;
+        color: white;
+        transform: scale(1.05);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <a href="index.html" class="btn-3d">🏠 Back to Home</a>
+
+    <details class="main-folder" open>
+        <summary class="main-summary">Primary School Quiz (Classes 1-5)</summary>
+        
+        <div style="padding: 10px;">
+
+            <details class="class-folder">
+                <summary class="class-summary">Class 1</summary>
+                <div class="subjects">
+                    <a href="Gujarati1.html">Gujarati</a>
+                    <a href="maths1.html">Maths</a>
+                    <a href="evs1.html">EVS</a>
+                    <a href="english1.html">English</a>
+                    <a href="hindi1.html">Hindi</a>
+                </div>
+            </details>
+
+            <details class="class-folder">
+                <summary class="class-summary">Class 2</summary>
+                <div class="subjects">
+                    <a href="gujarati2.html">Gujarati</a>
+                    <a href="maths2.html">Maths</a>
+                    <a href="evs2.html">EVS</a>
+                    <a href="english2.html">English</a>
+                    <a href="hindi2.html">Hindi</a>
+                </div>
+            </details>
+
+            <details class="class-folder">
+                <summary class="class-summary">Class 3</summary>
+                <div class="subjects">
+                    <a href="gujarati3.html">Gujarati</a>
+                    <a href="maths3.html">Maths</a>
+                    <a href="evs3.html">EVS</a>
+                    <a href="english3.html">English</a>
+                    <a href="hindi3.html">Hindi</a>
+                </div>
+            </details>
+
+            <details class="class-folder">
+                <summary class="class-summary">Class 4</summary>
+                <div class="subjects">
+                    <a href="gujarati4.html">Gujarati</a>
+                    <a href="maths4.html">Maths</a>
+                    <a href="evs4.html">EVS</a>
+                    <a href="english4.html">English</a>
+                    <a href="hindi4.html">Hindi</a>
+                </div>
+            </details>
+
+            <details class="class-folder">
+                <summary class="class-summary">Class 5</summary>
+                <div class="subjects">
+                    <a href="gujarati5.html">Gujarati</a>
+                    <a href="maths5.html">Maths</a>
+                    <a href="evs5.html">EVS</a>
+                    <a href="english5.html">English</a>
+                    <a href="hindi5.html">Hindi</a>
+                </div>
+            </details>
+
+        </div>
+    </details>
+</div>
+
+</body>
+</html>

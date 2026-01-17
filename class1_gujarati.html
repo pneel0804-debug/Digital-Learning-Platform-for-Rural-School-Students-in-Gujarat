@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ધોરણ ૧ - કલરવ ડિજિટલ લર્નિંગ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;600;700&family=Poppins:wght@400;600&display=swap');
+
+        :root {
+            --primary: #e64a19;
+            --secondary: #ffa000;
+            --bg: #fff9e6;
+            --accent: #2e7d32;
+        }
+
+        body {
+            font-family: 'Hind Vadodara', sans-serif;
+            background: radial-gradient(circle, #fff9e6, #ffe082);
+            margin: 0;
+            padding: 20px;
+            perspective: 1500px;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        header {
+            background: white;
+            padding: 25px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-bottom: 10px solid var(--primary);
+            transform: translateZ(30px);
+        }
+
+        h1 { color: var(--primary); font-size: 2.8rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        .school-ready { color: #5d4037; font-weight: 600; font-size: 1.3rem; letter-spacing: 1px; }
+
+        .instruction {
+            text-align: center;
+            padding: 15px;
+            background: #ffffff;
+            border: 2px dashed var(--primary);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .section-title {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 40px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 30px 0;
+            box-shadow: 0 10px 25px rgba(230, 74, 25, 0.4);
+            font-size: 1.5rem;
+        }
+
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            height: 200px;
+            cursor: pointer;
+            perspective: 1000px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover { transform: scale(1.05); }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .card.is-flipped .card-inner { transform: rotateY(180deg); }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 25px;
+            border: 5px solid white;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            color: var(--primary);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: var(--accent);
+            transform: rotateY(180deg);
+        }
+
+        .letter { font-size: 85px; font-weight: 800; }
+        .icon { font-size: 60px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1)); }
+        .word { font-size: 1.5rem; font-weight: 700; margin-top: 5px; }
+
+        footer { text-align: center; padding: 50px; color: #8d6e63; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>કલરવ (ગુજરાતી ભાષા)</h1>
+        <p class="school-ready">✨ શાળા તત્પરતા - ધોરણ ૧ ✨</p>
+    </header>
+
+    <div class="instruction">🔊 અક્ષર પર ક્લિક કરો - તેનું નામ અને ચિત્ર સાંભળો!</div>
+
+    <center><h2 class="section-title">સ્વર (Vowels)</h2></center>
+    <div class="alphabet-grid" id="vowelsGrid"></div>
+
+    <center><h2 class="section-title">વ્યંજન (Consonants)</h2></center>
+    <div class="alphabet-grid" id="consonantsGrid"></div>
+
+    <footer>
+        © 2026 ગુજરાત શિક્ષણ વિભાગ - ડિજિટલ લર્નિંગ પોર્ટલ
+    </footer>
+</div>
+
+<script>
+    const vowels = [
+        {l: 'અ', w: 'અનાનસ', i: '🍍'}, {l: 'આ', w: 'આગગાડી', i: '🚂'},
+        {l: 'ઇ', w: 'ઇમારત', i: '🏢'}, {l: 'ઈ', w: 'ઈશ', i: '🙏'},
+        {l: 'ઉ', w: 'ઉતરાયણ', i: '🪁'}, {l: 'ઊ', w: 'ઊન', i: '🧶'},
+        {l: 'એ', w: 'એરણ', i: '🔨'}, {l: 'ઐ', w: 'ઐરાવત', i: '🐘'},
+        {l: 'ઓ', w: 'ઓજાર', i: '🪚'}, {l: 'ઔ', w: 'ઔષધ', i: '🧪'},
+        {l: 'અં', w: 'અંબાજી', i: '🕉️'}, {l: 'અઃ', w: 'નમઃ', i: '🙇'}
+    ];
+
+    const consonants = [
+        {l: 'ક', w: 'કમળ', i: '🪷'}, {l: 'ખ', w: 'ખલ', i: '🥣'},
+        {l: 'ગ', w: 'ગણપતિ', i: '🕉️'}, {l: 'ઘ', w: 'ઘર', i: '🏠'},
+        {l: 'ચ', w: 'ચકલી', i: '🐦'}, {l: 'છ', w: 'છત્રી', i: '☂️'},
+        {l: 'જ', w: 'જમરૂખ', i: '🍏'}, {l: 'ઝ', w: 'ઝભલું', i: '👕'},
+        {l: 'ટ', w: 'ટપાલી', i: '📮'}, {l: 'ઠ', w: 'ઠળીયો', i: '🍒'},
+        {l: 'ડ', w: 'ડમરુ', i: '🥁'}, {l: 'ઢ', w: 'ઢગલો', i: '⛰️'},
+        {l: 'ણ', w: 'ફેણ', i: '🐍'}, {l: 'ત', w: 'તલવાર', i: '⚔️'},
+        {l: 'થ', w: 'થડ', i: '🪵'}, {l: 'દ', w: 'દડો', i: '⚽'},
+        {l: 'ધ', w: 'ધજા', i: '🚩'}, {l: 'ન', w: 'નળ', i: '🚰'},
+        {l: 'પ', w: 'પતંગ', i: '🪁'}, {l: 'ફ', w: 'ફળ', i: '🍎'},
+        {l: 'બ', w: 'બતક', i: '🦆'}, {l: 'ભ', w: 'ભમરડો', i: '🔝'},
+        {l: 'મ', w: 'મરચું', i: '🌶️'}, {l: 'ય', w: 'યતિ', i: '🧘'},
+        {l: 'ર', w: 'રથ', i: '🎠'}, {l: 'લ', w: 'લસણ', i: '🧄'},
+        {l: 'વ', w: 'વહાણ', i: '🚢'}, {l: 'શ', w: 'શરણાઈ', i: '🎷'},
+        {l: 'ષ', w: 'ષટકોણ', i: '⬢'}, {l: 'સ', w: 'સસલું', i: '🐰'},
+        {l: 'હ', w: 'હરણ', i: '🦌'}, {l: 'ળ', w: 'નળ', i: '💧'},
+        {l: 'ક્ષ', w: 'ક્ષત્રિય', i: '🛡️'}, {l: 'જ્ઞ', w: 'યજ્ઞ', i: '🔥'}
+    ];
+
+    function createCards(data, targetId) {
+        const grid = document.getElementById(targetId);
+        data.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.onclick = function() { 
+                this.classList.toggle('is-flipped');
+                if(this.classList.contains('is-flipped')) {
+                    // અવાજ સંભળાવવા માટે
+                    speak(`${item.l}... ${item.l} થી ${item.w}`);
+                }
+            };
+
+            card.innerHTML = `
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="letter">${item.l}</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="icon">${item.i}</div>
+                        <div class="word">${item.w}</div>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function speak(text) {
+        // જો કોઈ અવાજ ચાલુ હોય તો તેને રોકો
+        window.speechSynthesis.cancel();
+        
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'gu-IN';
+        msg.rate = 0.8;  // બાળકો માટે થોડો ધીમો અવાજ
+        msg.pitch = 1.1; // થોડો મીઠો અવાજ
+        window.speechSynthesis.speak(msg);
+    }
+
+    createCards(vowels, 'vowelsGrid');
+    createCards(consonants, 'consonantsGrid');
+</script>
+
+</body>
+</html>

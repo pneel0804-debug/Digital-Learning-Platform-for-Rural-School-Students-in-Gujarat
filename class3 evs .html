@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 3 EVS - 3D Digital World</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind+Vadodara:wght@400;600&display=swap');
+
+        :root {
+            --nature: #2e7d32;
+            --water: #0277bd;
+            --food: #ef6c00;
+            --shelter: #6d4c41;
+            --transport: #546e7a;
+            --social: #6a1b9a;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Poppins', 'Hind Vadodara', sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            perspective: 1200px;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+            border-bottom: 8px solid var(--nature);
+        }
+
+        /* 3D Grid Layout */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* 3D Card Styling */
+        .card {
+            background: var(--glass);
+            border-radius: 25px;
+            padding: 25px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: rotateX(7deg) rotateY(-7deg) translateZ(15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Icon Viewport */
+        .viewport-3d {
+            height: 150px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transform: translateZ(40px);
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+        }
+
+        .topic-list {
+            list-style: none;
+            padding: 0;
+            transform: translateZ(20px);
+        }
+
+        .topic-list li {
+            background: rgba(255,255,255,0.5);
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 12px;
+            border-left: 5px solid gray;
+            font-size: 0.95rem;
+        }
+
+        .guj-txt {
+            display: block;
+            font-size: 0.85rem;
+            color: #555;
+            font-family: 'Hind Vadodara', sans-serif;
+        }
+
+        /* Section Specific Colors */
+        .nature { border-top: 10px solid var(--nature); }
+        .nature li { border-left-color: var(--nature); }
+        
+        .water { border-top: 10px solid var(--water); }
+        .water li { border-left-color: var(--water); }
+
+        .food { border-top: 10px solid var(--food); }
+        .food li { border-left-color: var(--food); }
+
+        .shelter { border-top: 10px solid var(--shelter); }
+        .shelter li { border-left-color: var(--shelter); }
+
+        .transport { border-top: 10px solid var(--transport); }
+        .transport li { border-left-color: var(--transport); }
+
+        .social { border-top: 10px solid var(--social); }
+        .social li { border-left-color: var(--social); }
+
+        footer { text-align: center; margin-top: 50px; color: #666; padding-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🌍 Class 3: Our Wonderful World</h1>
+        <p>EVS Digital Learning Portal | પર્યાવરણ આસપાસ</p>
+    </header>
+
+    <div class="topic-grid">
+        
+        <div class="card nature">
+            <div class="card-header" style="color: var(--nature);">🌿 Nature & Wildlife</div>
+            <div class="viewport-3d">🐘</div>
+            
+            <ul class="topic-list">
+                <li><b>Poonam's Day Out</b><span class="guj-txt">પૂનમે શું જોયું?: પ્રાણીઓનું અવલોકન.</span></li>
+                <li><b>The Plant Fairy</b><span class="guj-txt">વનપરી: છોડ અને પાંદડાની ઓળખ.</span></li>
+                <li><b>Flying High</b><span class="guj-txt">પંખી ઉડે ફરરર: પક્ષીઓની સમજ.</span></li>
+            </ul>
+        </div>
+
+        <div class="card water">
+            <div class="card-header" style="color: var(--water);">💧 Water Resources</div>
+            <div class="viewport-3d">🌧️</div><ul class="topic-list">
+                <li><b>Water O' Water!</b><span class="guj-txt">પાણી જ પાણી: પાણીનું મહત્વ.</span></li>
+                <li><b>It's Raining</b><span class="guj-txt">આવરે વરસાદ: જળચક્ર અને હવામાન.</span></li>
+                <li><b>Drop by Drop</b><span class="guj-txt">ટીપે ટીપે: જળ સંરક્ષણ.</span></li>
+            </ul>
+        </div>
+
+        <div class="card food">
+            <div class="card-header" style="color: var(--food);">🍎 Food & Health</div>
+            <div class="viewport-3d">🍲</div>
+            [Image showing various cooking methods like boiling, frying, roasting, and steaming]
+            <ul class="topic-list">
+                <li><b>Foods We Eat</b><span class="guj-txt">આપણો ખોરાક: આહારના પ્રકારો.</span></li>
+                <li><b>What is Cooking</b><span class="guj-txt">રસોડાની વાત: રસોઈની રીતો.</span></li>
+                <li><b>The Story of Food</b><span class="guj-txt">ખોરાક ક્યાંથી આવે છે?</span></li>
+            </ul>
+        </div>
+
+        <div class="card shelter">
+            <div class="card-header" style="color: var(--shelter);">🏠 Family & Shelter</div>
+            <div class="viewport-3d">🏘️</div>
+            
+            <ul class="topic-list">
+                <li><b>Our First School</b><span class="guj-txt">પ્રથમ શાળા: ઘર અને કુટુંબ.</span></li>
+                <li><b>Chhotu's House</b><span class="guj-txt">છોટુનું ઘર: રહેઠાણના પ્રકાર.</span></li>
+                <li><b>Families Different</b><span class="guj-txt">કુટુંબમાં વિવિધતા અને મૂલ્યો.</span></li>
+            </ul>
+        </div>
+
+        <div class="card transport">
+            <div class="card-header" style="color: var(--transport);">🚀 Transport & Tools</div>
+            <div class="viewport-3d">🚂</div>
+            [Image illustrating the history of transport from animal carts to modern trains and planes]
+            <ul class="topic-list">
+                <li><b>Here Comes a Letter</b><span class="guj-txt">પત્રનો પ્રવાસ: ટપાલ સેવા.</span></li>
+                <li><b>From Here to There</b><span class="guj-txt">અહીંથી ત્યાં: વાહનવ્યવહારના સાધનો.</span></li>
+            </ul>
+        </div>
+
+        <div class="card social">
+            <div class="card-header" style="color: var(--social);">🤝 Social Awareness</div>
+            <div class="viewport-3d">🏸</div>
+            
+            <ul class="topic-list">
+                <li><b>Saying Without Speaking</b><span class="guj-txt">રમત રમ્યા વગર: ભાવ અને અભિનય.</span></li>
+                <li><b>Work We Do</b><span class="guj-txt">આપણા કામ: વ્યવસાયકારો.</span></li>
+                <li><b>Games We Play</b><span class="guj-txt">આપણી રમતો: શારીરિક પ્રવૃત્તિ.</span></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Digital Gujarat Education Hub | Class 3 EVS (પર્યાવરણ)</p>
+    </footer>
+</div>
+
+</body>
+</html>

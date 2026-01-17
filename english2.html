@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Class 2 - English Quiz</title>
+    <style>
+        body { font-family: 'Verdana'; background: #e0f7fa; padding: 20px; }
+        .box { background: white; margin-bottom: 15px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background: #00838f; color: white; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .correct { background-color: #c8e6c9; border-left: 10px solid #2e7d32; }
+        .wrong { background-color: #ffcdd2; border-left: 10px solid #c62828; }
+        .feedback { font-weight: bold; margin-top: 8px; display: block; }
+        #error { color: #c62828; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+    <h2>📖 Class 2 - English Quiz</h2>
+    <p id="error">⚠️ Please answer all questions before submitting!</p>
+    <div id="quiz"></div>
+    <button class="btn" onclick="checkQuiz()">Submit Result</button>
+    <h3 id="result"></h3>
+    <body>
+
+    <div id="timer-container">
+        Time Left: <span id="timer">240</span>s
+    </div>
+
+    <script>
+        // Set the starting time in seconds
+        let timeLeft = 240;
+        const timerElement = document.getElementById('timer');
+
+        // Update the countdown every 1 second
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                alert("Time is up! Submitting your quiz.");
+                // You can add code here to auto-submit the form
+            }
+        }, 1000);
+    </script>
+
+</body>
+
+    <script>
+        const q = [
+            {q:"What is the plural of 'Box'?", o:["Boxs","Boxes","Boxies","Boxe"], a:1},
+            {q:"Which word is an Action Verb?", o:["Table","Jump","Happy","Blue"], a:1},
+            {q:"Use the correct pronoun: 'Ravi is a boy. ___ likes to play.'", o:["She","It","He","They"], a:2},
+            {q:"What is the opposite of 'Near'?", o:["Close","Far","High","Under"], a:1},
+            {q:"I ___ eating an apple.", o:["is","am","are","do"], a:1},
+            {q:"Which is the 'Naming Word' (Noun)?", o:["Eat","Sita","Fast","Slowly"], a:1},
+            {q:"Choose the correct spelling:", o:["Schol","Schoole","School","Skool"], a:2},
+            {q:"The baby is sleeping ___ the bed.", o:["on","at","by","up"], a:0},
+            {q:"Which of these is a vegetable?", o:["Mango","Banana","Potato","Grapes"], a:2},
+            {q:"A ___ builds our house.", o:["Doctor","Mason","Teacher","Pilot"], a:1}
+        ];
+        // Loading and Checking logic follows the same pattern as Gujarati
+        function load() {
+            let h = "";
+            q.forEach((e, i) => {
+                h += `<div class="box" id="b${i}"><b>${i+1}. ${e.q}</b><br><br>
+                ${e.o.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>`).join("")}
+                <span id="f${i}" class="feedback"></span></div>`;
+            });
+            document.getElementById('quiz').innerHTML = h;
+        }
+        function checkQuiz() {
+            let score = 0; let complete = true;
+            for(let i=0; i<q.length; i++) { if(!document.querySelector(`input[name="q${i}"]:checked`)) { complete = false; break; } }
+            if(!complete) { document.getElementById('error').style.display="block"; return; }
+            document.getElementById('error').style.display="none";
+            q.forEach((e, i) => {
+                let sel = document.querySelector(`input[name="q${i}"]:checked`).value;
+                let block = document.getElementById(`b${i}`);
+                let feed = document.getElementById(`f${i}`);
+                if(parseInt(sel) === e.a) { score++; block.className = "box correct"; feed.innerText = "Great! Correct ✅"; }
+                else { block.className = "box wrong"; feed.innerText = "Oops! Correct answer: " + e.o[e.a]; }
+            });
+            document.getElementById('result').innerText = "Your Score: " + score + "/10";
+        }
+        load();
+    </script>
+</body>
+</html>

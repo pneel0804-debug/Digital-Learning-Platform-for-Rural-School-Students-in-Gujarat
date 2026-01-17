@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 3 Maths - 3D Digital Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Hind+Vadodara:wght@400;600&display=swap');
+
+        :root {
+            --math-blue: #1565c0;
+            --math-orange: #ff9800;
+            --math-green: #2e7d32;
+            --glass: rgba(255, 255, 255, 0.9);
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Poppins', 'Hind Vadodara', sans-serif;
+            background: linear-gradient(135deg, #e0f2f1 0%, #e3f2fd 100%);
+            margin: 0;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: var(--glass);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            border-bottom: 6px solid var(--math-blue);
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+        /* 3D Modern Card */
+        .card {
+            background: var(--glass);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: 0.5s ease;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255,255,255,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .icon-box {
+            font-size: 50px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transform: translateZ(50px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: var(--math-blue); font-size: 1.4rem; margin: 10px 0; transform: translateZ(30px); }
+        .guj-sub { display: block; color: #666; font-size: 0.9rem; margin-bottom: 15px; }
+
+        .topic-detail {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            transform: translateZ(20px);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--math-orange);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        footer { text-align: center; padding: 40px; color: #78909c; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🔢 Class 3 Maths Hub</h1>
+        <p>Gujarat Government Digital Learning | ધોરણ ૩ ગણિત</p>
+    </header>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon-box">🧮</div>
+            <div class="badge">Numbers to 1,000</div>
+            <h2>Numbers & Operations</h2>
+            <span class="guj-sub">સંખ્યા જ્ઞાન અને પાયાની ક્રિયાઓ</span>
+            <div class="topic-detail">
+                • <b>Counting:</b> Place value up to 1,000.<br>
+                • <b>Operations:</b> +, -, ×, ÷ word problems.<br>
+                <i>Example: 250 + 150 = 400.</i>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon-box">🍕</div>
+            <div class="badge">Sharing & Parts</div>
+            <h2>Fractions</h2>
+            <span class="guj-sub">અપૂર્ણાંકની સમજ</span>
+            <div class="topic-detail">
+                • <b>Half (1/2):</b> Dividing into 2 equal parts.<br>
+                • <b>Quarter (1/4):</b> Dividing into 4 equal parts.<br>
+                <i>Concept: Sharing a pizza or chocolate.</i>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon-box">📏</div>
+            <div class="badge">Length, Mass, Capacity</div>
+            <h2>Measurement</h2>
+            <span class="guj-sub">માપન (લંબાઈ, વજન, ગુંજાશ)</span>
+            <div class="topic-detail">
+                • <b>Length:</b> Meters (m) & Centimeters (cm).<br>
+                • <b>Weight:</b> Kilograms (kg) & Grams (g).<br>
+                • <b>Capacity:</b> Liters (L) & Milliliters (mL).
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon-box">📊</div>
+            <div class="badge">Tally Marks</div>
+            <h2>Patterns & Data</h2>
+            <span class="guj-sub">ભાત અને માહિતીનું નિયમન</span>
+            <div class="topic-detail">
+                • <b>Sequences:</b> 2, 4, 6... or 10, 20, 30...<br>
+                • <b>Tally Marks:</b> Counting with lines (||||).<br>
+                <i>Skill: Basic data collection.</i>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Digital Learning Gujarat - Excellence in Education
+    </footer>
+</div>
+
+</body>
+</html>

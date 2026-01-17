@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <title>ધોરણ ૪ - ગુજરાતી ક્વિઝ</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #fce4ec; padding: 20px; }
+        #timer-container { position: fixed; top: 10px; right: 20px; background: #c2185b; color: white; padding: 10px 20px; border-radius: 50px; font-weight: bold; font-size: 20px; z-index: 1000; }
+        .box { background: white; margin-bottom: 15px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background: #c2185b; color: white; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .correct { background-color: #d4edda; border-left: 10px solid #28a745; }
+        .wrong { background-color: #f8d7da; border-left: 10px solid #dc3545; }
+        .feedback { font-weight: bold; margin-top: 8px; display: block; }
+    </style>
+</head>
+<body>
+
+    <div id="timer-container">⏱️ સમય બાકી: <span id="timer">180</span>s</div>
+
+    <h2>🦁 ધોરણ ૪ - ગુજરાતી ક્વિઝ</h2>
+    <div id="quiz"></div>
+    <button id="submit-btn" class="btn" onclick="checkQuiz()">સબમિટ કરો</button>
+    <h3 id="result"></h3>
+
+    <script>
+        const q = [
+            {q:"'પર્વત' નો સાચો સમાનાર્થી શબ્દ કયો?", o:["ગિરિ","નદી","પવન","દરિયો"], a:0},
+            {q:"'ઠંડી' નો વિરોધી શબ્દ જણાવો.", o:["ટાઢ","ગરમી","વરસાદ","બરફ"], a:1},
+            {q:"નીચેનામાંથી કયું પક્ષી આપણું રાષ્ટ્રીય પક્ષી છે?", o:["ચકલી","પોપટ","મોર","કોયલ"], a:2},
+            {q:"'શાળા' ની સાચી જોડણી કઈ છે?", o:["સાડા","શાલા","શાળા","સાલા"], a:2},
+            {q:"લોખંડનું કામ કરનારને શું કહેવાય?", o:["કુંભાર","લુહાર","સુથાર","મોચી"], a:1},
+            {q:"કયા તહેવારમાં પતંગ ચગાવવામાં આવે છે?", o:["દિવાળી","હોળી","ઉત્તરાયણ","નવરાત્રી"], a:2},
+            {q:"'આંખ આડા કાન કરવા' રૂઢિપ્રયોગનો અર્થ શું?", o:["ધ્યાન ન આપવું","કાન સાફ કરવા","જોવું","સાંભળવું"], a:0},
+            {q:"શબ્દસમૂહ માટે એક શબ્દ: 'જેને શત્રુ નથી તે'?", o:["મિત્ર","અજાતશત્રુ","વીર","સાધુ"], a:1},
+            {q:"કવિતા લખનાર સ્ત્રીને શું કહેવાય?", o:["કવિ","લેખિકા","કવયિત્રી","ગાયિકા"], a:2},
+            {q:"આપણું રાષ્ટ્રીય ફૂલ કયું છે?", o:["ગુલાબ","ગલગોટો","કમળ","સૂર્યમુખી"], a:2}
+        ];
+
+        let timeLeft = 180;
+        const countdown = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').textContent = timeLeft;
+            if (timeLeft <= 0) { clearInterval(countdown); checkQuiz(true); }
+        }, 1000);
+
+        function load() {
+            let h = "";
+            q.forEach((e, i) => {
+                h += `<div class="box" id="b${i}"><b>${i+1}. ${e.q}</b><br><br>
+                ${e.o.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>`).join("")}
+                <span id="f${i}" class="feedback"></span></div>`;
+            });
+            document.getElementById('quiz').innerHTML = h;
+        }
+
+        function checkQuiz(auto = false) {
+            clearInterval(countdown);
+            let score = 0;
+            q.forEach((e, i) => {
+                let sel = document.querySelector(`input[name="q${i}"]:checked`);
+                let block = document.getElementById(`b${i}`);
+                let feed = document.getElementById(`f${i}`);
+                if(sel && parseInt(sel.value) === e.a) { score++; block.className="box correct"; feed.innerText="સાચું! ✅"; }
+                else { block.className="box wrong"; feed.innerText="સાચો જવાબ: "+e.o[e.a]; }
+                document.getElementsByName(`q${i}`).forEach(opt => opt.disabled = true);
+            });
+            document.getElementById('result').innerText = "કુલ સ્કોર: " + score + "/10";
+        }
+        load();
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>कक्षा 4 - हिंदी प्रश्नोत्तरी</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #fffde7; padding: 20px; }
+        #timer-container { position: fixed; top: 10px; right: 20px; background: #fbc02d; color: black; padding: 10px 20px; border-radius: 50px; font-weight: bold; font-size: 20px; z-index: 1000; }
+        .box { background: white; margin-bottom: 15px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background: #f9a825; color: white; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .correct { background-color: #d4edda; border-left: 10px solid #28a745; }
+        .wrong { background-color: #f8d7da; border-left: 10px solid #dc3545; }
+        .feedback { font-weight: bold; margin-top: 8px; display: block; }
+    </style>
+</head>
+<body>
+
+    <div id="timer-container">⏳ समय: <span id="timer">180</span>s</div>
+
+    <h2>🇮🇳 कक्षा 4 - हिंदी प्रश्नोत्तरी</h2>
+    <div id="quiz"></div>
+    <button id="submit-btn" class="btn" onclick="checkQuiz()">सबमिट करें</button>
+    <h3 id="result"></h3>
+
+    <script>
+        const q = [
+            {q:"'घोड़ा' का बहुवचन क्या है?", o:["घोड़े","घोड़ो","घोड़ियाँ","घोड़ी"], a:0},
+            {q:"'दिन' का विलोम शब्द चुनें।", o:["सुबह","शाम","रात","दोपहर"], a:2},
+            {q:"संज्ञा के स्थान पर आने वाले शब्द को क्या कहते हैं?", o:["क्रिया","विशेषण","सर्वनाम","अव्यय"], a:2},
+            {q:"'हाथ मलना' मुहावरे का अर्थ क्या है?", o:["हाथ साफ़ करना","पछताना","मेहनत करना","लड़ना"], a:1},
+            {q:"शुद्ध शब्द का चयन करें।", o:["आशिर्वाद","आशीर्वाद","अशिर्वाद","अशीर्वाद"], a:1},
+            {q:"'पुष्प' का पर्यायवाची शब्द क्या है?", o:["फल","फूल","पेड़","पत्ता"], a:1},
+            {q:"जो चित्र बनाता है, उसे क्या कहते हैं?", o:["लेखक","गायक","चित्रकार","कवि"], a:2},
+            {q:"क्रिया शब्द का चुनाव करें।", o:["सुंदर","पढ़ना","राम","धीरे"], a:1},
+            {q:"तिरंगे में कितने रंग होते हैं?", o:["दो","तीन","चार","पांच"], a:1},
+            {q:"'आकाश' का पर्यायवाची शब्द है:", o:["पाताल","गगन","धरती","नीर"], a:1}
+        ];
+
+        let timeLeft = 180;
+        const countdown = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').textContent = timeLeft;
+            if (timeLeft <= 0) { clearInterval(countdown); checkQuiz(true); }
+        }, 1000);
+
+        function load() {
+            let h = "";
+            q.forEach((e, i) => {
+                h += `<div class="box" id="b${i}"><b>${i+1}. ${e.q}</b><br><br>
+                ${e.o.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>`).join("")}
+                <span id="f${i}" class="feedback"></span></div>`;
+            });
+            document.getElementById('quiz').innerHTML = h;
+        }
+
+        function checkQuiz(auto = false) {
+            clearInterval(countdown);
+            let score = 0;
+            q.forEach((e, i) => {
+                let sel = document.querySelector(`input[name="q${i}"]:checked`);
+                let block = document.getElementById(`b${i}`);
+                let feed = document.getElementById(`f${i}`);
+                if(sel && parseInt(sel.value) === e.a) { score++; block.className="box correct"; feed.innerText="सही! ✅"; }
+                else { block.className="box wrong"; feed.innerText="सही उत्तर: "+e.o[e.a]; }
+                document.getElementsByName(`q${i}`).forEach(opt => opt.disabled = true);
+            });
+            document.getElementById('result').innerText = "कुल अंक: " + score + "/10";
+        }
+        load();
+    </script>
+</body>
+</html>

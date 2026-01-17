@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 1 EVS - My Body & Plants</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+
+        :root {
+            --skin: #ffdbac;
+            --leaf: #4caf50;
+            --sky: #e3f2fd;
+            --text: #2c3e50;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--sky);
+            margin: 0;
+            padding: 20px;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 900px; margin: auto; }
+
+        header {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-bottom: 8px solid #ff9800;
+        }
+
+        h1 { color: #e65100; margin: 0; font-size: 2.5rem; }
+        .sub-title { color: #666; font-size: 1.2rem; margin-top: 5px; }
+
+        /* Section Styling */
+        .section-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 2px solid white;
+        }
+
+        h2 { 
+            background: #ff9800; 
+            color: white; 
+            display: inline-block; 
+            padding: 10px 25px; 
+            border-radius: 50px;
+            margin-bottom: 30px;
+        }
+
+        /* 3D Grid */
+        .grid-3d {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+        }
+
+        /* Interactive 3D Cards */
+        .evs-card {
+            height: 180px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .evs-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .evs-card.flipped .evs-inner { transform: rotateY(180deg); }
+
+        .evs-front, .evs-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 25px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+
+        .evs-front { background: white; color: #ff5722; }
+        .evs-back { 
+            background: #fff3e0; 
+            color: #2e7d32; 
+            transform: rotateY(180deg); 
+            padding: 10px;
+            text-align: center;
+        }
+
+        .card-icon { font-size: 50px; margin-bottom: 10px; }
+        .card-label { font-weight: 600; font-size: 1.1rem; }
+        .card-desc { font-size: 0.9rem; margin-top: 5px; color: #555; }
+
+        /* Intro Box */
+        .intro-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border-left: 10px solid #2196f3;
+        }
+
+        footer { text-align: center; padding: 40px; color: #888; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🌱 Class 1: EVS World</h1>
+        <p class="sub-title">Environmental Studies | My Body & Nature</p>
+    </header>
+
+    <section class="section-box">
+        <h2>👤 About Me</h2>
+        <div class="intro-box">
+            <p><strong>Hi!</strong> I am a special person. I have a name, a family, and a wonderful body.</p>
+            
+        </div>
+
+        <div class="grid-3d" id="senseGrid">
+            </div>
+    </section>
+
+    <section class="section-box" style="background: rgba(232, 245, 233, 0.8);">
+        <h2 style="background: #4caf50;">🌻 My Green Friends (Plants)</h2>
+        <p>Plants are living things. They stay in one place but they grow just like me!</p>
+        
+        <div class="grid-3d" id="plantGrid">
+            </div>
+    </section>
+
+    <footer>
+        © 2026 Digital Learning Portal | Class 1 EVS Notes
+    </footer>
+</div>
+
+<script>
+    const bodyParts = [
+        { name: 'Eyes', icon: '👀', work: 'I use them to SEE colors.' },
+        { name: 'Ears', icon: '👂', work: 'I use them to HEAR music.' },
+        { name: 'Nose', icon: '👃', work: 'I use it to SMELL flowers.' },
+        { name: 'Tongue', icon: '👅', work: 'I use it to TASTE food.' },
+        { name: 'Skin', icon: '✋', work: 'I use it to FEEL soft toys.' }
+    ];
+
+    const plantParts = [
+        { name: 'Root', icon: '🌱', work: 'Stays under the soil.' },
+        { name: 'Stem', icon: '🎋', work: 'Helps the plant stand tall.' },
+        { name: 'Leaf', icon: '🍃', work: 'Makes food for the plant.' },
+        { name: 'Flower', icon: '🌸', work: 'The most beautiful part.' },
+        { name: 'Fruit', icon: '🍎', work: 'We love to eat this!' }
+    ];
+
+    function speak(text) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.rate = 0.9;
+        window.speechSynthesis.speak(msg);
+    }
+
+    function renderCards(data, targetId, prefix) {
+        const grid = document.getElementById(targetId);
+        data.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'evs-card';
+            card.onclick = function() {
+                this.classList.toggle('flipped');
+                if(this.classList.contains('flipped')) {
+                    speak(`${item.name}. ${item.work}`);
+                }
+            };
+
+            card.innerHTML = `
+                <div class="evs-inner">
+                    <div class="evs-front">
+                        <div class="card-icon">${item.icon}</div>
+                        <div class="card-label">${item.name}</div>
+                    </div>
+                    <div class="evs-back">
+                        <div class="card-label">${item.name}</div>
+                        <div class="card-desc">${item.work}</div>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    renderCards(bodyParts, 'senseGrid');
+    renderCards(plantParts, 'plantGrid');
+</script>
+
+</body>
+</html>
+
